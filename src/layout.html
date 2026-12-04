@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}} · {{person.name}}</title>
+  <meta name="description" content="{{description}}">
+  <link rel="alternate" hreflang="kk" href="../kk/%PAGE%.html">
+  <link rel="alternate" hreflang="ru" href="../ru/%PAGE%.html">
+  <link rel="alternate" hreflang="en" href="../en/%PAGE%.html">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body data-page="%PAGE%">
+  <a class="skip-link" href="#main">{{ui.skip}}</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">{{person.name}}</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="visually-hidden">{{ui.menu}}</span><span aria-hidden="true">☰</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="{{ui.mainNav}}">
+        <ul>
+          <li><a href="index.html" %NAV_index%>{{nav.home}}</a></li>
+          <li><a href="about.html" %NAV_about%>{{nav.about}}</a></li>
+          <li><a href="projects.html" %NAV_projects%>{{nav.projects}}</a></li>
+          <li><a href="contact.html" %NAV_contact%>{{nav.contact}}</a></li>
+        </ul>
+        <ul class="lang-switch" aria-label="{{ui.language}}">
+          <li><a href="../kk/%PAGE%.html" hreflang="kk" lang="kk" data-lang="kk" %LANG_kk%>Қаз</a></li>
+          <li><a href="../ru/%PAGE%.html" hreflang="ru" lang="ru" data-lang="ru" %LANG_ru%>Рус</a></li>
+          <li><a href="../en/%PAGE%.html" hreflang="en" lang="en" data-lang="en" %LANG_en%>Eng</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+<!--CONTENT-->
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© {{year}} {{person.name}} · <a href="contact.html#privacy">{{nav.privacy}}</a></p>
+    </div>
+  </footer>
+</body>
+</html>

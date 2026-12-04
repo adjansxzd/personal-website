@@ -1,0 +1,56 @@
+{
+  "person": { "name": "TODO First Last" },
+  "ui": { "skip": "Skip to content", "menu": "Menu", "mainNav": "Main navigation", "language": "Site language", "newTab": "opens in a new tab" },
+  "nav": { "home": "Home", "about": "About", "projects": "Projects", "contact": "Contact", "privacy": "Privacy" },
+  "meta": {
+    "index": { "title": "Home", "description": "TODO Personal website of a KBTU student: education, projects and plans." },
+    "about": { "title": "About", "description": "Education, completed subjects, achievements, hobbies and future plans." },
+    "projects": { "title": "Projects", "description": "Projects and evidence of skills." },
+    "contact": { "title": "Contact", "description": "How to reach me and how this site handles data." }
+  },
+  "home": {
+    "greeting": "Hi, I'm",
+    "intro": "TODO short introduction",
+    "ctaAbout": "About me",
+    "ctaProjects": "My projects",
+    "nowTitle": "Now",
+    "now": [ { "text": "TODO" } ]
+  },
+  "about": {
+    "title": "About me",
+    "eduTitle": "Education",
+    "education": [
+      { "period": "TODO", "place": "Kazakh-British Technical University (KBTU)", "text": "TODO major" },
+      { "period": "TODO", "place": "TODO school", "text": "TODO" }
+    ],
+    "subjectsTitle": "Completed subjects",
+    "subjects": [ { "title": "TODO", "text": "TODO" } ],
+    "activitiesTitle": "Extracurricular activities",
+    "activities": [ { "title": "TODO", "text": "TODO" } ],
+    "achievementsTitle": "Achievements",
+    "achievements": [ { "title": "TODO", "text": "TODO" } ],
+    "hobbiesTitle": "Hobbies and interests",
+    "hobbies": [ { "text": "TODO" } ],
+    "plansTitle": "Future plans",
+    "plans": "TODO"
+  },
+  "projects": {
+    "title": "Projects",
+    "intro": "Work that shows my skills. Links appear only where they are safe to publish.",
+    "items": [ { "title": "TODO", "stack": "TODO", "text": "TODO", "url": "", "linkText": "Open project", "newTab": "opens in a new tab" } ]
+  },
+  "contact": {
+    "title": "Contact",
+    "linksTitle": "Get in touch",
+    "intro": "The easiest way to reach me is by email or through the professional profiles below.",
+    "links": [ { "label": "TODO", "url": "https://example.com" } ]
+  },
+  "privacy": {
+    "title": "Privacy statement",
+    "paragraphs": [
+      { "text": "This site uses no cookies, analytics, trackers or forms, so it does not collect or store visitor data. Your chosen language is remembered only in your own browser (localStorage)." },
+      { "text": "I publish only the information about myself that I am comfortable sharing publicly. There is no phone number, home address, grades, documents or personal identifiers here." },
+      { "text": "If you notice an inaccuracy or information about yourself on this site, write to me and I will correct or remove it." }
+    ]
+  }
+}
