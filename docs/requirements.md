@@ -1,6 +1,6 @@
 # T1. Requirements baseline and Agile plan
 
-> Draft v0.1. Sections marked ⚠ need the owner's input.
+> Version 1.0 (4 Dec 2026). Items marked ⚠ are filled in by the student after teacher checkpoints.
 
 ## 1. Target audience and goals
 | Audience | Goal on the site |
