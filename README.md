@@ -35,4 +35,4 @@ Requires Node.js 18+.
 ## License
 
 Code (build.mjs, layout, CSS, JS): MIT, see `LICENSE`.
-Personal text and photos in `src/i18n/` and `src/assets/img/`: © the site owner, all rights reserved.
+Personal text and photos in `src/i18n/` and `src/assets/img/`: © Adilzhan Alzhanov, all rights reserved.
