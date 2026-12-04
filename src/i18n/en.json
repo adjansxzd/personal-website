@@ -1,56 +1,162 @@
 {
-  "person": { "name": "TODO First Last" },
-  "ui": { "skip": "Skip to content", "menu": "Menu", "mainNav": "Main navigation", "language": "Site language", "newTab": "opens in a new tab" },
-  "nav": { "home": "Home", "about": "About", "projects": "Projects", "contact": "Contact", "privacy": "Privacy" },
+  "person": {
+    "name": "Adilzhan Alzhanov",
+    "role": "KBTU student · future ML engineer"
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "mainNav": "Main navigation",
+    "language": "Site language",
+    "newTab": "opens in a new tab"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "projects": "Projects",
+    "contact": "Contact",
+    "privacy": "Privacy"
+  },
   "meta": {
-    "index": { "title": "Home", "description": "TODO Personal website of a KBTU student: education, projects and plans." },
-    "about": { "title": "About", "description": "Education, completed subjects, achievements, hobbies and future plans." },
-    "projects": { "title": "Projects", "description": "Projects and evidence of skills." },
-    "contact": { "title": "Contact", "description": "How to reach me and how this site handles data." }
+    "index": {
+      "title": "Home",
+      "description": "Adilzhan Alzhanov: third-year KBTU student in Information Systems, learning machine learning on the way to becoming an ML engineer."
+    },
+    "about": {
+      "title": "About",
+      "description": "Education, completed subjects, achievements, hobbies and future plans."
+    },
+    "projects": {
+      "title": "Projects",
+      "description": "Projects and evidence of skills."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "How to reach me and how this site handles data."
+    }
   },
   "home": {
     "greeting": "Hi, I'm",
-    "intro": "TODO short introduction",
+    "intro": "I am a third-year student at KBTU studying Information Systems. Right now I am taking Introduction to Machine Learning and building my path in ML: Deep Learning and Computer Vision come next. In my free time I read books and play football, basketball and table tennis.",
     "ctaAbout": "About me",
     "ctaProjects": "My projects",
     "nowTitle": "Now",
-    "now": [ { "text": "TODO" } ]
+    "now": [
+      {
+        "text": "Taking Introduction to Machine Learning"
+      },
+      {
+        "text": "Next: Deep Learning, then Computer Vision"
+      },
+      {
+        "text": "Building this website for Software Engineering"
+      }
+    ]
   },
   "about": {
     "title": "About me",
     "eduTitle": "Education",
     "education": [
-      { "period": "TODO", "place": "Kazakh-British Technical University (KBTU)", "text": "TODO major" },
-      { "period": "TODO", "place": "TODO school", "text": "TODO" }
+      {
+        "period": "2024 — present",
+        "place": "Kazakh-British Technical University (KBTU)",
+        "text": "Information Technologies, Information Systems, 3rd year."
+      },
+      {
+        "period": "until 2024",
+        "place": "Kazakh-Turkish Lyceum (now Bilim-Innovation Lyceum No. 1), Karaganda",
+        "text": "Secondary education."
+      }
     ],
-    "subjectsTitle": "Completed subjects",
-    "subjects": [ { "title": "TODO", "text": "TODO" } ],
+    "subjectsTitle": "Learning portfolio",
+    "subjects": [
+      {
+        "title": "Introduction to Machine Learning",
+        "text": "In progress. Supervised and unsupervised learning basics, data preparation and model evaluation."
+      },
+      {
+        "title": "Software Engineering",
+        "text": "In progress. Requirements, design, testing and launch; this website is the course project."
+      }
+    ],
     "activitiesTitle": "Extracurricular activities",
-    "activities": [ { "title": "TODO", "text": "TODO" } ],
+    "activities": [
+      {
+        "title": "School camp organizer.",
+        "text": "Organized and managed camps for 5th and 6th grade students at my school."
+      }
+    ],
     "achievementsTitle": "Achievements",
-    "achievements": [ { "title": "TODO", "text": "TODO" } ],
+    "achievements": [
+      {
+        "title": "TODO",
+        "text": "TODO"
+      }
+    ],
     "hobbiesTitle": "Hobbies and interests",
-    "hobbies": [ { "text": "TODO" } ],
+    "hobbies": [
+      {
+        "text": "Books"
+      },
+      {
+        "text": "Football"
+      },
+      {
+        "text": "Basketball"
+      },
+      {
+        "text": "Table tennis"
+      }
+    ],
     "plansTitle": "Future plans",
-    "plans": "TODO"
+    "plans": "I want to become an ML engineer, so I choose courses in that direction: after Introduction to Machine Learning I am taking Deep Learning and then Computer Vision.",
+    "plannedTitle": "Coming next",
+    "planned": [
+      {
+        "text": "Deep Learning"
+      },
+      {
+        "text": "Computer Vision"
+      }
+    ]
   },
   "projects": {
     "title": "Projects",
     "intro": "Work that shows my skills. Links appear only where they are safe to publish.",
-    "items": [ { "title": "TODO", "stack": "TODO", "text": "TODO", "url": "", "linkText": "Open project", "newTab": "opens in a new tab" } ]
+    "items": [
+      {
+        "title": "This website",
+        "stack": "HTML, CSS, JavaScript, Node.js",
+        "text": "A three-language personal website built through a documented vibe-coding process: requirements, design, testing and deployment on InfinityFree.",
+        "url": "",
+        "linkText": "Open project",
+        "newTab": "opens in a new tab"
+      }
+    ]
   },
   "contact": {
     "title": "Contact",
     "linksTitle": "Get in touch",
     "intro": "The easiest way to reach me is by email or through the professional profiles below.",
-    "links": [ { "label": "TODO", "url": "https://example.com" } ]
+    "links": [
+      {
+        "label": "TODO",
+        "url": "https://example.com"
+      }
+    ]
   },
   "privacy": {
     "title": "Privacy statement",
     "paragraphs": [
-      { "text": "This site uses no cookies, analytics, trackers or forms, so it does not collect or store visitor data. Your chosen language is remembered only in your own browser (localStorage)." },
-      { "text": "I publish only the information about myself that I am comfortable sharing publicly. There is no phone number, home address, grades, documents or personal identifiers here." },
-      { "text": "If you notice an inaccuracy or information about yourself on this site, write to me and I will correct or remove it." }
+      {
+        "text": "This site uses no cookies, analytics, trackers or forms, so it does not collect or store visitor data. Your chosen language is remembered only in your own browser (localStorage)."
+      },
+      {
+        "text": "I publish only the information about myself that I am comfortable sharing publicly. There is no phone number, home address, grades, documents or personal identifiers here."
+      },
+      {
+        "text": "If you notice an inaccuracy or information about yourself on this site, write to me and I will correct or remove it."
+      }
     ]
   }
 }

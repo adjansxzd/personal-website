@@ -10,6 +10,10 @@
   <ul class="cards">
     {{#each about.subjects}}<li class="card"><h3>{{.title}}</h3><p>{{.text}}</p></li>{{/each}}
   </ul>
+  <h3 class="sub">{{about.plannedTitle}}</h3>
+  <ul class="tags">
+    {{#each about.planned}}<li>{{.text}}</li>{{/each}}
+  </ul>
 </section>
 <section class="reveal" aria-labelledby="act-title">
   <h2 id="act-title">{{about.activitiesTitle}}</h2>
