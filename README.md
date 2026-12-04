@@ -28,7 +28,9 @@ Requires Node.js 18+.
 
 ## Deploy (InfinityFree)
 
-1. `node build.mjs --strict`
+Live site: https://24b031632.freedev.app
+
+1. `SITE_URL=https://24b031632.freedev.app node build.mjs --strict && node tests/check.mjs`
 2. Upload the **contents** of `dist/` (including `.htaccess`) into `htdocs/` via the File Manager or FTP.
 3. Open `https://<subdomain>/` and run the deployed-site checks in `docs/testing.md`.
 
