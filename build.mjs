@@ -12,7 +12,8 @@ const SITE_URL = (process.env.SITE_URL || '').replace(/\/$/, '');
 
 const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-  .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  .replace(/"/g, '&quot;').replace(/'/g, '&#39;')
+  .replace(/\{/g, '&#123;').replace(/\}/g, '&#125;'); // content can never inject template tags
 
 const get = (obj, path) => path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
 

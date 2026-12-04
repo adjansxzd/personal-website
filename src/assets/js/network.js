@@ -25,8 +25,14 @@
     }
   }
 
+  var accent = color('--accent');
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var upd = function () { accent = color('--accent'); };
+    if (mq.addEventListener) mq.addEventListener('change', upd); else if (mq.addListener) mq.addListener(upd);
+  }
+
   function step() {
-    var accent = color('--accent');
     ctx.clearRect(0, 0, w, h);
     for (var i = 0; i < nodes.length; i++) {
       var n = nodes[i];

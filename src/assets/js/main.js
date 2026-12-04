@@ -1,7 +1,6 @@
 // Progressive enhancement only: every page works without this file.
 (function () {
-  var root = document.documentElement;
-  root.classList.add('js');
+  document.documentElement.classList.add('js'); // fallback if js-flag.js failed to load
 
   // Mobile menu toggle
   var toggle = document.querySelector('.nav-toggle');
