@@ -63,13 +63,25 @@
         "text": "Information Technologies, Information Systems, 3 курс."
       },
       {
-        "period": "до 2024",
+        "period": "2019 — 2024",
         "place": "Казахско-турецкий лицей (сейчас Bilim-Innovation лицей №1), Караганда",
         "text": "Среднее образование."
       }
     ],
     "subjectsTitle": "Учебное портфолио",
     "subjects": [
+      {
+        "title": "Algorithms and Data Structures",
+        "text": "Пройден. Основные структуры данных, сортировки, поиск, графы и оценка сложности алгоритмов."
+      },
+      {
+        "title": "Discrete Structures",
+        "text": "Пройден. Логика, множества, комбинаторика, графы и доказательства."
+      },
+      {
+        "title": "Linear Algebra",
+        "text": "Пройден. Векторы, матрицы, системы линейных уравнений; база для машинного обучения."
+      },
       {
         "title": "Introduction to Machine Learning",
         "text": "Прохожу сейчас. Основы обучения с учителем и без, подготовка данных и оценка моделей."
@@ -89,8 +101,8 @@
     "achievementsTitle": "Достижения",
     "achievements": [
       {
-        "title": "TODO",
-        "text": "TODO"
+        "title": "Олимпиады по английскому и русскому языкам.",
+        "text": "Участвовал в предметных олимпиадах по английскому и русскому языкам."
       }
     ],
     "hobbiesTitle": "Хобби и интересы",
@@ -137,11 +149,15 @@
   "contact": {
     "title": "Контакты",
     "linksTitle": "Связаться со мной",
-    "intro": "Удобнее всего написать на почту или в профессиональные профили ниже.",
+    "intro": "Удобнее всего написать на университетскую почту или в Telegram.",
     "links": [
       {
-        "label": "TODO",
-        "url": "https://example.com"
+        "label": "Почта: ad_alzhanov@kbtu.kz",
+        "url": "mailto:ad_alzhanov@kbtu.kz"
+      },
+      {
+        "label": "Telegram: @adjansxzd",
+        "url": "https://t.me/adjansxzd"
       }
     ]
   },

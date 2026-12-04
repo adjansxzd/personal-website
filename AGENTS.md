@@ -5,7 +5,8 @@ Static personal website for a KBTU student. Pages: home, about (education, subje
 
 ## Commands
 - Build: `node build.mjs`
-- Release check: `node build.mjs --strict` (must pass with 0 warnings)
+- Release build: `SITE_URL=https://<subdomain> node build.mjs --strict` (0 warnings)
+- Tests: `node tests/check.mjs` (all must pass)
 
 ## Conventions
 - All visible text lives in `src/i18n/<lang>.json`. Never hard-code text in HTML. Every key must exist in all three languages (the build checks this).

@@ -63,13 +63,25 @@
         "text": "Information Technologies, Information Systems, 3rd year."
       },
       {
-        "period": "until 2024",
+        "period": "2019 — 2024",
         "place": "Kazakh-Turkish Lyceum (now Bilim-Innovation Lyceum No. 1), Karaganda",
         "text": "Secondary education."
       }
     ],
     "subjectsTitle": "Learning portfolio",
     "subjects": [
+      {
+        "title": "Algorithms and Data Structures",
+        "text": "Completed. Core data structures, sorting, searching, graphs and algorithm complexity."
+      },
+      {
+        "title": "Discrete Structures",
+        "text": "Completed. Logic, sets, combinatorics, graphs and proofs."
+      },
+      {
+        "title": "Linear Algebra",
+        "text": "Completed. Vectors, matrices and systems of linear equations; the math base for machine learning."
+      },
       {
         "title": "Introduction to Machine Learning",
         "text": "In progress. Supervised and unsupervised learning basics, data preparation and model evaluation."
@@ -89,8 +101,8 @@
     "achievementsTitle": "Achievements",
     "achievements": [
       {
-        "title": "TODO",
-        "text": "TODO"
+        "title": "English and Russian language olympiads.",
+        "text": "Took part in subject olympiads in English and Russian."
       }
     ],
     "hobbiesTitle": "Hobbies and interests",
@@ -137,11 +149,15 @@
   "contact": {
     "title": "Contact",
     "linksTitle": "Get in touch",
-    "intro": "The easiest way to reach me is by email or through the professional profiles below.",
+    "intro": "The easiest way to reach me is my university email or Telegram.",
     "links": [
       {
-        "label": "TODO",
-        "url": "https://example.com"
+        "label": "Email: ad_alzhanov@kbtu.kz",
+        "url": "mailto:ad_alzhanov@kbtu.kz"
+      },
+      {
+        "label": "Telegram: @adjansxzd",
+        "url": "https://t.me/adjansxzd"
       }
     ]
   },

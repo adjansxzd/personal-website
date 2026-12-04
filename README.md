@@ -19,7 +19,8 @@ docs/                report sources: requirements, design, UML (Mermaid), tests,
 
 ```bash
 node build.mjs            # build dist/, print warnings (missing keys, TODO text, unsafe URLs)
-node build.mjs --strict   # same, but exit 1 on any warning (use before release)
+SITE_URL=https://<subdomain> node build.mjs --strict   # release build, exit 1 on any warning
+node tests/check.mjs      # automated checks on dist/
 npx --yes serve dist      # optional local preview
 ```
 

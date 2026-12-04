@@ -63,13 +63,25 @@
         "text": "Information Technologies, Information Systems, 3-курс."
       },
       {
-        "period": "2024 жылға дейін",
+        "period": "2019 — 2024",
         "place": "Қазақ-түрік лицейі (қазір Bilim-Innovation №1 лицейі), Қарағанды",
         "text": "Орта білім."
       }
     ],
     "subjectsTitle": "Оқу портфолиосы",
     "subjects": [
+      {
+        "title": "Algorithms and Data Structures",
+        "text": "Аяқталды. Негізгі деректер құрылымдары, сұрыптау, іздеу, графтар және алгоритмдердің күрделілігін бағалау."
+      },
+      {
+        "title": "Discrete Structures",
+        "text": "Аяқталды. Логика, жиындар, комбинаторика, графтар және дәлелдеулер."
+      },
+      {
+        "title": "Linear Algebra",
+        "text": "Аяқталды. Векторлар, матрицалар, сызықтық теңдеулер жүйелері; машиналық оқытудың математикалық негізі."
+      },
       {
         "title": "Introduction to Machine Learning",
         "text": "Қазір өтіп жатырмын. Мұғаліммен және мұғалімсіз оқыту негіздері, деректерді дайындау және модельдерді бағалау."
@@ -89,8 +101,8 @@
     "achievementsTitle": "Жетістіктер",
     "achievements": [
       {
-        "title": "TODO",
-        "text": "TODO"
+        "title": "Ағылшын және орыс тілдерінен олимпиадалар.",
+        "text": "Ағылшын және орыс тілдері бойынша пән олимпиадаларына қатыстым."
       }
     ],
     "hobbiesTitle": "Хобби және қызығушылықтар",
@@ -137,11 +149,15 @@
   "contact": {
     "title": "Байланыс",
     "linksTitle": "Менімен байланысу",
-    "intro": "Маған электрондық пошта немесе төмендегі кәсіби профильдер арқылы жазу ыңғайлы.",
+    "intro": "Маған университет поштасына немесе Telegram арқылы жазу ыңғайлы.",
     "links": [
       {
-        "label": "TODO",
-        "url": "https://example.com"
+        "label": "Пошта: ad_alzhanov@kbtu.kz",
+        "url": "mailto:ad_alzhanov@kbtu.kz"
+      },
+      {
+        "label": "Telegram: @adjansxzd",
+        "url": "https://t.me/adjansxzd"
       }
     ]
   },

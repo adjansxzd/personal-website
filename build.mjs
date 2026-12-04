@@ -7,6 +7,8 @@ const LANGS = ['kk', 'ru', 'en'];
 const DEFAULT_LANG = 'ru';
 const SRC = 'src';
 const OUT = 'dist';
+// Absolute site URL for hreflang links, e.g. SITE_URL=https://name.free.nf node build.mjs
+const SITE_URL = (process.env.SITE_URL || '').replace(/\/$/, '');
 
 const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -62,6 +64,9 @@ for (const lang of LANGS) {
     // language switch links + current-page markers
     for (const l of LANGS) html = html.replaceAll(`%LANG_${l}%`, l === lang ? `aria-current="true"` : '');
     for (const p of pages) html = html.replaceAll(`%NAV_${p}%`, p === page ? `aria-current="page"` : '');
+    html = html.replace('%HREFLANG%', SITE_URL
+      ? LANGS.map((l) => `  <link rel="alternate" hreflang="${l}" href="${SITE_URL}/${l}/${page}.html">`).join('\n')
+      : '');
     html = html.replaceAll('%PAGE%', page);
     writeFileSync(join(OUT, lang, `${page}.html`), render(html, ctx, lang, page));
   }
@@ -75,4 +80,5 @@ for (const a of LANGS) for (const b of LANGS) for (const k of keys[a]) if (!keys
 
 const uniq = [...new Set(problems)];
 console.log(`Built ${pages.length} pages x ${LANGS.length} languages into ${OUT}/ (default ${DEFAULT_LANG})`);
+if (!SITE_URL) uniq.push('SITE_URL not set: hreflang links omitted (set it for the release build)');
 if (uniq.length) { console.warn(`${uniq.length} warning(s):\n  ` + uniq.join('\n  ')); if (process.argv.includes('--strict')) process.exit(1); }
