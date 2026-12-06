@@ -8,28 +8,28 @@ node tests/check.mjs                                     # 19 automated checks (
 Lighthouse 12 (headless Chrome) for accessibility, performance, best practices, SEO.
 
 ## Test cases
-| Test | Type | What | Steps / tool | Expected | Result (local, final build 6 Dec) | Result (deployed) — v1 checked 4 Dec; final version to re-check after upload |
+| Test | Type | What | Steps / tool | Expected | Result (local, final build 6 Dec) | Result (deployed, final version, 6 Dec, https://24b031632.freedev.app) |
 |---|---|---|---|---|---|---|
-| T-01 | Navigation | Sticky section nav | Puppeteer: click all 7 section links in kk/ru/en (1280 px) | Section scrolls into view below the sticky header; link highlighted | Pass: 21/21, scroll spy marks the clicked section | ⚠ re-check after final upload |
-| T-02 | Language | Switch keeps the section | On #projects (ru, 375 px) click Қаз | Opens /kk/index.html#projects, `lang=kk` | Pass: /kk/index.html#projects; AT-02, AT-08 | v1 Pass; ⚠ re-check |
+| T-01 | Navigation | Sticky section nav | Puppeteer: click all 7 section links in kk/ru/en (1280 px) | Section scrolls into view below the sticky header; link highlighted | Pass: 21/21, scroll spy marks the clicked section | Pass: clicking “Проекты” scrolls to the section and highlights it |
+| T-02 | Language | Switch keeps the section | On #projects (ru, 375 px) click Қаз | Opens /kk/index.html#projects, `lang=kk` | Pass: /kk/index.html#projects; AT-02, AT-08 | Pass: /kk/index.html opens with lang=kk; v1 language memory Pass |
 | T-03 | Language | Root remembers language | Choose Қаз, open `/` again; new visitor with English browser opens `/` | Lands on saved language; else browser language | Pass: browser=en → /en/index.html | Pass (localStorage lang=kk → /kk/) |
 | T-04 | Language | Completeness | Build parity + TODO check | 0 warnings | Pass (strict build) | — |
-| T-05 | Responsive | 375 px mobile | Puppeteer 375 px | Menu button, menu closes after picking a section, no horizontal scroll | Pass (after fixing D-07) | v1 Pass; ⚠ re-check |
-| T-06 | Responsive | 1280 px desktop | Screenshots light/dark | Sticky two-row header, photo right, content centred | Pass (screenshots) | ⚠ re-check |
-| T-07 | Links | Internal links and assets | AT-07; on host: fetch all 12 pages and every linked asset | No broken links | Pass | Pass: 12 pages 200, 16 linked assets 200, 0 broken |
+| T-05 | Responsive | 375 px mobile | Puppeteer 375 px | Menu button, menu closes after picking a section, no horizontal scroll | Pass (after fixing D-07) | Pass at 375 px: menu opens, closes after choosing Contact, no horizontal scroll |
+| T-06 | Responsive | 1280 px desktop | Screenshots light/dark | Sticky two-row header, photo right, content centred | Pass (screenshots) | Pass (screenshot) |
+| T-07 | Links | Internal links and assets | AT-07; on host: fetch all 12 pages and every linked asset | No broken links | Pass | Pass on 6 Dec: 3 pages and 10 assets return 200; old about/projects/contact pages removed (404) |
 | T-08 | Links | External links | Inspect contact links | `mailto:` and `https://t.me/` | Pass: mailto:ad_alzhanov@kbtu.kz, https://t.me/adjansxzd | Pass (same build) |
-| T-09 | Theme | Light/dark switch | System dark → press switch; reload | Light theme applied, `aria-pressed` updated, choice kept after reload | Pass | ⚠ re-check |
+| T-09 | Theme | Light/dark switch | System dark → press switch; reload | Light theme applied, `aria-pressed` updated, choice kept after reload | Pass | Pass: switch toggles light/dark, saved in localStorage |
 | T-10 | Accessibility | Lighthouse a11y | Lighthouse 12 on kk/ru/en | ≥ 90 | 100 on all 3 pages | — |
 | T-11 | Accessibility | Keyboard | Tab from top (375 px) | Skip link first, visible focus, menu opens with Enter, closes with Esc | Pass | — |
 | T-12 | Accessibility | Reduced motion | Puppeteer `prefers-reduced-motion: reduce` | Track drawn but static; smooth scroll off | Pass: canvas unchanged between frames; moves without the setting | — |
 | T-13 | Compatibility | Browsers | Chrome (desktop, headless) and the Claude app browser (Chromium); the user-test friend's device | Same layout, Kazakh letters render | Pass (Chromium) | Pass (Chromium). Firefox and Safari were not tested separately (known limitation) |
-| T-14 | Error handling | 404 | Open a missing URL | Trilingual 404 page, status 404 | — | Pass: status 404, kk/ru/en text |
+| T-14 | Error handling | 404 | Open a missing URL | Trilingual 404 page, status 404 | — | Pass on 6 Dec: status 404, kk/ru/en text |
 | T-15 | Error handling | No JavaScript | Puppeteer, JS disabled, 375 px | Content and section nav visible, theme button hidden, language links work | Pass | — |
-| T-16 | Security | HTTPS redirect | Open `http://<subdomain>/en/about.html` | Redirect to https | AT-15 config Pass | Pass: landed on https://…/en/about.html; CSP, X-Frame-Options, nosniff, Referrer-Policy headers present |
+| T-16 | Security | HTTPS redirect | Open `http://<subdomain>/en/about.html` | Redirect to https | AT-15 config Pass | Pass on 6 Dec: HTTP → HTTPS; HSTS max-age=31536000, CSP, X-Frame-Options DENY, nosniff |
 | T-17 | Security | No inline scripts / third-party | AT-13, AT-14 | Pass | Pass | — |
 | T-18 | Privacy | No phone / personal email | AT-12 | Pass | Pass | — |
 | T-19 | Performance | Lighthouse performance | Lighthouse 12 | ≥ 90 | 99–100 (kk/ru/en) | Not measurable on host: InfinityFree first-visit check (aes.js) blocks automated tools |
-| T-20 | Deployed | Kazakh/Cyrillic on host | Open each language on public URL | Letters ә ғ қ ң ө ұ ү һ і correct | — | Pass: charset UTF-8, Kazakh letters render, correct lang and title on all 12 pages |
+| T-20 | Deployed | Kazakh/Cyrillic on host | Open each language on public URL | Letters ә ғ қ ң ө ұ ү һ і correct | — | Pass on 6 Dec: UTF-8, Kazakh letters render, correct lang/title on all 3 pages |
 | T-21 | User test | Another person | A friend (Daniyar Issengaliyev, KBTU student) was given 3 tasks: find the high school, switch to Kazakh, find how to contact | Completes without help | — | **Pass:** all three tasks completed without problems (reported by the student) |
 
 ## Traceability
@@ -58,7 +58,7 @@ Lighthouse 12 (headless Chrome) for accessibility, performance, best practices, 
 | D-07 | Puppeteer 375 px | Horizontal scroll on mobile caused by the wide hero canvas | `overflow-x: clip` on `<html>` | T-05 Pass |
 | D-09 | Student review | Introduction repeated the course list already shown in "Now" | Shortened the introduction in kk/ru/en | Screenshot |
 | D-08 | Visual review | Race-track animation drawn off-screen on the wide canvas | Track positioned from the hero box | Screenshot |
-| D-10 | Deployed check (6 Dec) | Returning visitors got the old CSS/JS from browser cache after the redesign, so the theme switch and section nav did not work until a hard reload | Build adds a content hash to every asset URL (`style.css?v=…`); `.htaccess` sends `Cache-Control: no-cache` for HTML; new check AT-19 | AT-19 Pass; ⚠ re-check after upload |
+| D-10 | Deployed check (6 Dec) | Returning visitors got the old CSS/JS from browser cache after the redesign, so the theme switch and section nav did not work until a hard reload | Build adds a content hash to every asset URL (`style.css?v=…`); `.htaccess` sends `Cache-Control: no-cache` for HTML; new check AT-19 | AT-19 Pass; on host the HTML now returns `Cache-Control: no-cache` and versioned asset URLs |
 | D-06 | Deployed header check | No `Strict-Transport-Security` header | Added HSTS to `.htaccess` | Pass on 6 Dec: `max-age=31536000` |
 
 ## Security and dependability review

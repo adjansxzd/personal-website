@@ -13,9 +13,16 @@
 - Free subdomains cannot use a custom SSL certificate; the shared system certificate is used.
 - InfinityFree may show its own browser check on the first visit and can be slow at peak times; it does not run Node.js, so the site is built locally and uploaded as static files.
 - Free plan has daily hit limits; the site is small (largest page < 30 KB), so this is not expected to matter.
+- Browsers that opened the first version on 4 Dec may show the cached old page once until reloaded (the first version had no cache headers; fixed in D-10).
 - `mod_headers` support was confirmed: CSP, X-Frame-Options, nosniff and Referrer-Policy headers are returned.
 
 ## Screenshots
+Deployed final version (6 Dec): mobile, Kazakh; desktop, Russian, Projects section in the light theme:
+
+![Live mobile](launch-final-mobile-kk.jpg)
+
+![Live desktop](launch-final-desktop-ru-projects.jpg)
+
 Final version (local build, 6 Dec), Kazakh, light theme, desktop and mobile; dark theme Projects section:
 
 ![Final desktop](final-desktop-kk.png)
