@@ -30,7 +30,7 @@ Lighthouse 12 (headless Chrome) for accessibility, performance, best practices, 
 | T-18 | Privacy | No phone / personal email | AT-12 | Pass | Pass | — |
 | T-19 | Performance | Lighthouse performance | Lighthouse 12 | ≥ 90 | 99–100 (kk/ru/en) | Not measurable on host: InfinityFree first-visit check (aes.js) blocks automated tools |
 | T-20 | Deployed | Kazakh/Cyrillic on host | Open each language on public URL | Letters ә ғ қ ң ө ұ ү һ і correct | — | Pass: charset UTF-8, Kazakh letters render, correct lang and title on all 12 pages |
-| T-21 | User test | Another person | Give a classmate 3 tasks on a phone: find the high school, switch to Kazakh, find how to contact | Completes without help | — | **Not executed yet (pending).** Required by the brief; to be done by the student before the demo |
+| T-21 | User test | Another person | A friend (Daniyar Issengaliyev, KBTU student) was given 3 tasks: find the high school, switch to Kazakh, find how to contact | Completes without help | — | **Pass:** all three tasks completed without problems (reported by the student) |
 
 ## Traceability
 | AC | Requirement | Tests |
@@ -56,6 +56,7 @@ Lighthouse 12 (headless Chrome) for accessibility, performance, best practices, 
 | D-04 | Lighthouse | `hreflang` used relative URLs (SEO 91) | Build emits absolute URLs from `SITE_URL` | Lighthouse 100 |
 | D-05 | Test run | AT-14 flagged the site's own `hreflang` links as third-party | Check ignores `rel="alternate"` | AT-14 Pass |
 | D-07 | Puppeteer 375 px | Horizontal scroll on mobile caused by the wide hero canvas | `overflow-x: clip` on `<html>` | T-05 Pass |
+| D-09 | Student review | Introduction repeated the course list already shown in "Now" | Shortened the introduction in kk/ru/en | Screenshot |
 | D-08 | Visual review | Race-track animation drawn off-screen on the wide canvas | Track positioned from the hero box | Screenshot |
 | D-06 | Deployed header check | No `Strict-Transport-Security` header | Added HSTS to `.htaccess` | ⚠ re-check after final upload |
 

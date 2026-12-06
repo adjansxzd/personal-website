@@ -31,7 +31,7 @@
   },
   "home": {
     "greeting": "Hi, I'm",
-    "intro": "I am a third-year student at KBTU studying Information Systems. Right now I am taking Introduction to Machine Learning and building my path in ML: Deep Learning and Computer Vision come next. In my free time I read books and play football, basketball and table tennis.",
+    "intro": "I am a third-year student at KBTU studying Information Systems, working towards becoming an ML engineer. Outside class I read books and play football, basketball and table tennis.",
     "ctaProjects": "My projects",
     "nowTitle": "Now",
     "now": [

@@ -3,7 +3,7 @@
 **Student:** Alzhanov Adilzhan  
 **Platform / tool:** Claude (Anthropic) in a Claude project thread with file and browser access  
 **Model:** Claude Opus 5.5 (`claude-opus-5-5`)  
-**Dates:** 4 December 2026 (times in UTC)
+**Dates:** 4–6 December 2026 (times in UTC)
 
 Prompts are my exact messages. Responses are copied in full from the thread. Only links to local files were removed, and my personal email address was redacted. Short internal notes from the project assistant and progress checklists are not included.
 
@@ -17,6 +17,11 @@ Prompts are my exact messages. Responses are copied in full from the thread. Onl
 | 4 | 2026-12-04 17:33 | Repository / refactoring of history | Commit history rewritten to my own author identity; LICENSE with my name | AI could not create the repository or sign up for hosting | I created the GitHub repo and InfinityFree account myself | git log shows only my name; GitHub shows author adjansxzd |
 | 5 | 2026-12-04 17:48 | Deployment, debugging and review | Release build for my subdomain, upload steps, deployed-site checks, HSTS fix, agentic code review (commits 21ee887, 310f2a0) | Missing HSTS header; review suggestions R-04 and R-05 did not fit requirements | HSTS added; R-04 corrected, R-05 rejected | Checked the public URL in the browser: 12 pages, links, 404, HTTPS, mobile |
 | 6 | 2026-12-04 17:56 | Planning / review of completeness | Full status list of all tasks against the PDF | Repository access missing for the Claude GitHub app | Granted access; repo pushed | Compared the list with the PDF myself |
+| 7 | 2026-12-06 11:43 | Design change | Single page with sticky section nav, light/dark theme, ML projects; later own race-track animation, photo, GitHub link | Similar ML theme to a classmate's site; mobile horizontal scroll; duplicated text in the introduction | Replaced the animation with my own idea; asked to remove the duplicated text | Browser tests (21/21 section links, theme, mobile, no-JS), Lighthouse 99–100 |
+
+## My overall evaluation
+
+The AI handled the project almost perfectly, but I had to correct some information because it was duplicated (the introduction repeated the course list from the "Now" block). I provided all personal facts and chose what to publish and the main design decisions (single-page layout, own animation instead of a neural-network one, photo).
 
 ## Exchange 1 — Planning
 
@@ -299,6 +304,49 @@ site-upload.zip снова обновлён, так что перезалей е
 - **What I changed:** Granted access; repo pushed.
 - **How I verified:** Compared the list with the PDF myself.
 - ⚠ *Add one or two sentences in your own words: what was useful and what you would ask differently.*
+
+## Exchange 7 — Design change
+
+*2026-12-06 11:43 UTC · Claude Opus 5.5*
+
+### Prompt
+
+```text
+[link to a classmate's portfolio site]
+Вот мой друг видишь
+хочу как у него типо сверху панель и вниз двигаешься 
+так теперь по части моего сайта 
+короче все файлы по части тасков на тебе, а сайт будем ты + я
+так некотрые вправки по поводу содержания:
+по поводу проектов
+На стадии создания проект такой: предикшн выигрыша футбольного матча
+и проект по ф1 предиктор, типо по пршлым годам всех гонок в одном треке будет определять след победителя
+далее чуть посмотри на сайт в целе зрителя как он тебе
+давай включайся, кстати плюс нужен темный/ светлая тема
+```
+
+### Response
+
+Новая версия готова: светлая тема, тёмная тема, телефон.
+
+**Что поменял:**
+- **Одна страница вместо четырёх.** Сверху закреплена панель с разделами: Обо мне, Образование, Учёба, Вне учёбы, Проекты, Планы, Контакты. Текущий раздел подсвечивается, пока скроллишь.
+- **Переключатель светлой и тёмной темы.** Выбор запоминается. Если ты его не менял, сайт подстраивается под тему системы.
+- **Проекты.** Добавил предсказание исхода футбольного матча и победителя гонки Ф1, оба с пометкой «В разработке».
+- **Место под фото** уже готово, жду его. Пришли квадратное или вертикальное, где ты один.
+- Все 18 автотестов проходят. Сайт работает без JavaScript, с клавиатуры и на 375px.
+
+Сайт друга я использовал только как идею: закреплённую панель и прокрутку по разделам. Цвета и вёрстку не копировал, у тебя свой дизайн.
+
+**Моё мнение как зрителя:**
+- Плюс: сайт быстрый, чистый, ясно, кто ты и куда идёшь.
+- Минус: проекты пока без ссылок и результатов. Как появится хоть что-то, например репо на GitHub или точность модели, это сильно усилит сайт.
+- Стоит добавить в контакты твой GitHub (adjansxzd). Добавить?
+- Блок «Сейчас» немного повторяет вступление. Могу сократить, если хочешь.
+
+Пока не заливай на хостинг: сначала фото и решение по анимации, потом соберу финальный архив и обновлю отчёт.
+
+*(In the same exchange the assistant asked, on a choice card, whether to keep the neural-network animation or replace it with my own; I chose to replace it.)*
 
 ## Additional exchange — agentic code review
 
