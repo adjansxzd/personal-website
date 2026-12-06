@@ -5,7 +5,7 @@
 **Model:** Claude Opus 5.5 (`claude-opus-5-5`)  
 **Dates:** 4–6 December 2026 (times in UTC)
 
-Prompts are my exact messages. Responses are copied in full from the thread. Only links to local files were removed, and my personal email address was redacted. Short internal notes from the project assistant and progress checklists are not included.
+Each exchange starts with a structured summary in English (goal, context, request, result, corrections). Below it, the original prompt is my own message as I wrote it in Russian; only informal filler words were removed and marked with […]; nothing else was changed. Responses are copied in full from the thread. Only links to local files were removed, and my personal email address was redacted. Short internal notes from the project assistant and progress checklists are not included.
 
 ## Summary (AI-use record)
 
@@ -28,7 +28,13 @@ The AI handled the project almost perfectly, but I had to correct some informati
 
 *2026-12-04 17:04 UTC · Claude Opus 5.5*
 
-### Prompt
+**Goal:** Understand the TSIS #01 assignment and plan the work.  
+**Context:** Start of the project; I uploaded the official assignment PDF.  
+**Request (summary):** Summarise all requirements, deliverables and the deadline, and tell me what information is needed from me.  
+**Result received:** A structured summary of tasks T1–T8, the submission package, a list of 10 questions, a first scaffold and draft T1/T3.  
+**Corrected by me:** No corrections to the summary; the scaffold had placeholders that I filled with my real data in the next exchange.
+
+### Original prompt (verbatim)
 
 ```text
 Привет
@@ -83,10 +89,16 @@ The AI handled the project almost perfectly, but I had to correct some informati
 
 *2026-12-04 17:13 UTC · Claude Opus 5.5*
 
-### Prompt
+**Goal:** Provide personal content for the site.  
+**Context:** Answering the assistant's 10 questions.  
+**Request (summary):** Use my name, programme (IT / Information Systems, year 3), ML courses, hobbies, camp organiser role, career goal and lyceum, and make the design neither plain nor overloaded, with at least one interesting feature or animation.  
+**Result received:** Content in Kazakh, Russian and English, a learning portfolio section and a hero animation.  
+**Corrected by me:** Courses in progress were shown as completed; section renamed and years confirmed.
+
+### Original prompt (verbatim)
 
 ```text
-Имя для сайта хз пока что, Alzhanov Adilzhan
+Имя для сайта […] пока что, Alzhanov Adilzhan
 Information Technologies, Information Systems курс 3
 из интересных мне прохожу intro to ml, дальше взял deep learning и планирую взять computer vision, а прошел дефолт по идее если надо будет добавлю
 Хобби в большнисте случаев читать киниги и спорт, я очень хорош в футболе, баскетболе и настольнем теннисе, внеучебной деятельностью, был организатором/ менеджером кампов в нашей школе давно для 5-6 классов, достижений прям вау нет
@@ -94,7 +106,7 @@ Information Technologies, Information Systems курс 3
 Контакты?
 по поводу школы high school учился в Казахско Турецком Лицее, сейча Bilim-Innovation Lyceum #01 в караганде
 акк гитхаб есть, найдешьа инфинити нет
-стиль хз, но что я знаю это он должен быть не прям простым, но и не сильно навороченным, то есть зотя бы инетерсная функция должна быть одна или анимация какая нибудь
+стиль […], но что я знаю это он должен быть не прям простым, но и не сильно навороченным, то есть зотя бы инетерсная функция должна быть одна или анимация какая нибудь
 сол, могу скинуть фотки если надо
 пока так
 ```
@@ -126,7 +138,13 @@ Information Technologies, Information Systems курс 3
 
 *2026-12-04 17:28 UTC · Claude Opus 5.5*
 
-### Prompt
+**Goal:** Complete contacts, achievements and education data.  
+**Context:** Follow-up answers to the assistant's questions.  
+**Request (summary):** Add my contacts (university email, Telegram), olympiad participation, completed courses and lyceum years.  
+**Result received:** Contacts and education sections, automated tests, Lighthouse audit, T2 and T6 documents.  
+**Corrected by me:** Favicon 404, relative hreflang and a false-positive test were fixed; my personal email was kept off the site.
+
+### Original prompt (verbatim)
 
 ```text
 [личная почта скрыта / personal email redacted] личная
@@ -163,7 +181,13 @@ ad_alzhanov@kbtu.kz корп
 
 *2026-12-04 17:33 UTC · Claude Opus 5.5*
 
-### Prompt
+**Goal:** Set up the repository under my own identity.  
+**Context:** Preparing version control and hosting.  
+**Request (summary):** Publish the code on my GitHub account with commits authored only by me.  
+**Result received:** Commit history under my author identity and a LICENSE with my name.  
+**Corrected by me:** The assistant could not create the repository or hosting account; I created both myself.
+
+### Original prompt (verbatim)
 
 ```text
 @adjansxzd github
@@ -193,7 +217,13 @@ ad_alzhanov@kbtu.kz корп
 
 *2026-12-04 17:48 UTC · Claude Opus 5.5*
 
-### Prompt
+**Goal:** Deploy the site and verify it on the public host.  
+**Context:** My InfinityFree subdomain was ready.  
+**Request (summary):** Deploy to my subdomain and verify the live site.  
+**Result received:** Release build, upload instructions, deployed checks and an agentic code review.  
+**Corrected by me:** Missing HSTS header added; two review suggestions corrected or rejected.
+
+### Original prompt (verbatim)
 
 ```text
 24b031632.freedev.app
@@ -257,7 +287,13 @@ site-upload.zip снова обновлён, так что перезалей е
 
 *2026-12-04 17:56 UTC · Claude Opus 5.5*
 
-### Prompt
+**Goal:** Check completeness against the assignment.  
+**Context:** Before final documentation.  
+**Request (summary):** Confirm that every task in the assignment PDF is covered.  
+**Result received:** A status list of all tasks and deliverables.  
+**Corrected by me:** Repository access for the assistant was missing; I granted it.
+
+### Original prompt (verbatim)
 
 ```text
 А ты видел другие задание в этом файле? там очень много всего
@@ -304,7 +340,13 @@ site-upload.zip снова обновлён, так что перезалей е
 
 *2026-12-06 11:43 UTC · Claude Opus 5.5*
 
-### Prompt
+**Goal:** Redesign the site and add my projects.  
+**Context:** After reviewing a classmate's portfolio for layout ideas.  
+**Request (summary):** Change to a single scrolling page with a fixed section bar, take over all documentation, add my two ML projects (football match prediction, F1 winner prediction), add a light/dark theme and give feedback as a visitor.  
+**Result received:** Single-page layout, theme switch, projects section, visitor feedback.  
+**Corrected by me:** I replaced the animation with my own idea to keep the site original and removed duplicated text.
+
+### Original prompt (verbatim)
 
 ```text
 [link to a classmate's portfolio site]
@@ -347,7 +389,13 @@ site-upload.zip снова обновлён, так что перезалей е
 
 *2026-12-06 17:42 UTC · Claude Opus 5.5*
 
-### Prompt
+**Goal:** Fix the name and add project animations.  
+**Context:** Reviewing the redesigned site.  
+**Request (summary):** Localise my name in Kazakh and Russian, check the theme when switching to Kazakh, add one animation per project (F1 and football) inside the project cards, and propose options for the home screen.  
+**Result received:** Localised name, two project-card animations, four home-screen previews; I chose a soft gradient.  
+**Corrected by me:** The theme report was caused by the browser cache, not by the code.
+
+### Original prompt (verbatim)
 
 ```text
 Короче пару моментогв по поводу проекта
