@@ -15,7 +15,7 @@ src/layout.html           shared shell: skip link, header, nav, language switch,
 src/pages/index.html      one scrolling page with sections (template)
 src/i18n/{kk,ru,en}.json  all text, one file per language (content separate from presentation)
 src/assets/css/style.css  design tokens, responsive layout, dark mode, reduced motion
-src/assets/js/            js-flag.js (theme/JS flag), main.js (theme switch, menu, scroll spy, language memory, reveal), track.js (race-track hero), lang-redirect.js
+src/assets/js/            js-flag.js (theme/JS flag), main.js (theme switch, menu, scroll spy, language memory, reveal), project-anim.js (F1 and football animations in project cards), lang-redirect.js
 src/assets/img/           favicon.svg, portrait.jpg
 src/root/                 index.html (language redirect), 404.html, .htaccess, robots.txt
 tests/check.mjs           18 automated checks on dist/

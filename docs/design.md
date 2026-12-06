@@ -58,7 +58,7 @@ Mobile (≤ 720 px):
 ```
 
 ## Architecture
-Build-time static site generation. `build.mjs` (Node, no dependencies) merges `src/layout.html` + `src/pages/index.html` with `src/i18n/<lang>.json` and writes `dist/<lang>/index.html`. The `dist/` folder is uploaded to InfinityFree `htdocs/`. In the browser, `js-flag.js` applies the saved theme before first paint; `main.js` adds the theme switch, mobile menu, scroll spy, language memory and reveal animations; `network.js` draws the hero animation.
+Build-time static site generation. `build.mjs` (Node, no dependencies) merges `src/layout.html` + `src/pages/index.html` with `src/i18n/<lang>.json` and writes `dist/<lang>/index.html`. The `dist/` folder is uploaded to InfinityFree `htdocs/`. In the browser, `js-flag.js` applies the saved theme before first paint; `main.js` adds the theme switch, mobile menu, scroll spy, language memory and reveal animations; `project-anim.js` draws small animations inside the two ML project cards (F1 circuit, football pitch).
 
 ### Component diagram
 ```mermaid
@@ -67,7 +67,7 @@ flowchart LR
     L[layout.html]
     PG[pages/index.html]
     I18N["i18n/kk.json · ru.json · en.json"]
-    AS[assets: style.css, js-flag.js, main.js, network.js, lang-redirect.js]
+    AS[assets: style.css, js-flag.js, main.js, project-anim.js, lang-redirect.js]
     RT[root: index.html, 404.html, .htaccess]
   end
   B[[build.mjs]]

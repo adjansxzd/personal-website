@@ -146,7 +146,8 @@
         "text": "A model that uses data from past matches to estimate which team will win.",
         "url": "",
         "linkText": "Open project",
-        "newTab": "opens in a new tab"
+        "newTab": "opens in a new tab",
+        "anim": "football"
       },
       {
         "status": "In progress",
@@ -155,7 +156,8 @@
         "text": "A model that uses the results of all past races on one track to predict the most likely next winner.",
         "url": "",
         "linkText": "Open project",
-        "newTab": "opens in a new tab"
+        "newTab": "opens in a new tab",
+        "anim": "f1"
       },
       {
         "status": "Done",
@@ -164,7 +166,8 @@
         "text": "A three-language personal website built through a documented vibe-coding process: requirements, design, testing and deployment on InfinityFree.",
         "url": "",
         "linkText": "Open project",
-        "newTab": "opens in a new tab"
+        "newTab": "opens in a new tab",
+        "anim": ""
       }
     ],
     "title": "Projects"

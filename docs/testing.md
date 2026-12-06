@@ -21,7 +21,7 @@ Lighthouse 12 (headless Chrome) for accessibility, performance, best practices, 
 | T-09 | Theme | Light/dark switch | System dark → press switch; reload | Light theme applied, `aria-pressed` updated, choice kept after reload | Pass | Pass: switch toggles light/dark, saved in localStorage |
 | T-10 | Accessibility | Lighthouse a11y | Lighthouse 12 on kk/ru/en | ≥ 90 | 100 on all 3 pages | — |
 | T-11 | Accessibility | Keyboard | Tab from top (375 px) | Skip link first, visible focus, menu opens with Enter, closes with Esc | Pass | — |
-| T-12 | Accessibility | Reduced motion | Puppeteer `prefers-reduced-motion: reduce` | Track drawn but static; smooth scroll off | Pass: canvas unchanged between frames; moves without the setting | — |
+| T-12 | Accessibility | Reduced motion | Puppeteer `prefers-reduced-motion: reduce` | Project animations drawn but static; smooth scroll off | Pass: canvas unchanged between frames; moves without the setting | — |
 | T-13 | Compatibility | Browsers | Chrome (desktop, headless) and the Claude app browser (Chromium); the user-test friend's device | Same layout, Kazakh letters render | Pass (Chromium) | Pass (Chromium). Firefox and Safari were not tested separately (known limitation) |
 | T-14 | Error handling | 404 | Open a missing URL | Trilingual 404 page, status 404 | — | Pass on 6 Dec: status 404, kk/ru/en text |
 | T-15 | Error handling | No JavaScript | Puppeteer, JS disabled, 375 px | Content and section nav visible, theme button hidden, language links work | Pass | — |
@@ -59,6 +59,7 @@ Lighthouse 12 (headless Chrome) for accessibility, performance, best practices, 
 | D-09 | Student review | Introduction repeated the course list already shown in "Now" | Shortened the introduction in kk/ru/en | Screenshot |
 | D-08 | Visual review | Race-track animation drawn off-screen on the wide canvas | Track positioned from the hero box | Screenshot |
 | D-10 | Deployed check (6 Dec) | Returning visitors got the old CSS/JS from browser cache after the redesign, so the theme switch and section nav did not work until a hard reload | Build adds a content hash to every asset URL (`style.css?v=…`); `.htaccess` sends `Cache-Control: no-cache` for HTML; new check AT-19 | AT-19 Pass; on host the HTML now returns `Cache-Control: no-cache` and versioned asset URLs |
+| D-11 | Student review (6 Dec) | Name shown in Latin on the Russian and Kazakh versions | Name localised: «Адильжан Альжанов» on ru/kk | AT-11, screenshot |
 | D-06 | Deployed header check | No `Strict-Transport-Security` header | Added HSTS to `.htaccess` | Pass on 6 Dec: `max-age=31536000` |
 
 ## Security and dependability review
