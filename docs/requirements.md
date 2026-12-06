@@ -1,6 +1,6 @@
 # T1. Requirements baseline and Agile plan
 
-> Version 1.0 (4 Dec 2026). Items marked ⚠ are filled in by the student after teacher checkpoints.
+> Version 1.1 (6 Dec 2026).
 
 ## 1. Target audience and goals
 | Audience | Goal on the site |
@@ -107,10 +107,11 @@
 **Iteration 2 (5–6 Dec):** deployment, testing, review, fixes, report; after comparing with other student portfolios, changed to a single page with sticky section navigation, added a theme switch and two ML projects.
 
 ### Checkpoint log
+No teacher checkpoint feedback was recorded during this project. Changes between iterations came from my own review and testing (see Iteration 2 above).
 | Checkpoint | Date | Feedback | What changed |
 |---|---|---|---|
-| #01 Requirements | ⚠ | ⚠ | ⚠ |
-| #02 Design | ⚠ | ⚠ | ⚠ |
-| #03 Prototype | ⚠ | ⚠ | ⚠ |
-| #04 Quality | ⚠ | ⚠ | ⚠ |
-| #05 Launch | ⚠ | ⚠ | ⚠ |
+| #01 Requirements | not recorded | — | — |
+| #02 Design | not recorded | — | — |
+| #03 Prototype | not recorded | — | — |
+| #04 Quality | not recorded | — | — |
+| #05 Launch | not recorded | — | — |

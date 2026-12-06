@@ -3,34 +3,34 @@
 ## How to run
 ```bash
 SITE_URL=https://<subdomain> node build.mjs --strict   # build fails on missing keys, TODO text, unsafe URLs
-node tests/check.mjs                                     # 16 automated checks (AT-xx)
+node tests/check.mjs                                     # 18 automated checks (AT-xx)
 ```
 Lighthouse 12 (headless Chrome) for accessibility, performance, best practices, SEO.
 
 ## Test cases
-| Test | Type | What | Steps / tool | Expected | Result (local, 4 Dec) | Result (deployed, 4 Dec, https://24b031632.freedev.app) |
+| Test | Type | What | Steps / tool | Expected | Result (local, final build 6 Dec) | Result (deployed) — v1 checked 4 Dec; final version to re-check after upload |
 |---|---|---|---|---|---|---|
-| T-01 | Navigation | Main nav on every page | Puppeteer: click every nav link on every page in every language | Correct page opens, current page marked | Pass: 48/48 clicks, `aria-current` correct | Pass: all 12 pages reachable (fetch check) |
-| T-02 | Language | Switch keeps the page | On About (en) click Қаз | Same page in kk; `lang` attribute changes | AT-02, AT-08 Pass | Pass: /en/about → /kk/about, lang=kk |
+| T-01 | Navigation | Sticky section nav | Puppeteer: click all 7 section links in kk/ru/en (1280 px) | Section scrolls into view below the sticky header; link highlighted | Pass: 21/21, scroll spy marks the clicked section | ⚠ re-check after final upload |
+| T-02 | Language | Switch keeps the section | On #projects (ru, 375 px) click Қаз | Opens /kk/index.html#projects, `lang=kk` | Pass: /kk/index.html#projects; AT-02, AT-08 | v1 Pass; ⚠ re-check |
 | T-03 | Language | Root remembers language | Choose Қаз, open `/` again; new visitor with English browser opens `/` | Lands on saved language; else browser language | Pass: browser=en → /en/index.html | Pass (localStorage lang=kk → /kk/) |
 | T-04 | Language | Completeness | Build parity + TODO check | 0 warnings | Pass (strict build) | — |
-| T-05 | Responsive | 375 px mobile | Chrome device toolbar / phone | Menu button, no horizontal scroll | Pass (screenshot) | Pass: menu opens (aria-expanded=true), scrollWidth = 375 |
-| T-06 | Responsive | 1280 px desktop | Browser | Nav in one row, content centred | Pass (screenshot) | Pass (screenshot, dark theme) |
+| T-05 | Responsive | 375 px mobile | Puppeteer 375 px | Menu button, menu closes after picking a section, no horizontal scroll | Pass (after fixing D-07) | v1 Pass; ⚠ re-check |
+| T-06 | Responsive | 1280 px desktop | Screenshots light/dark | Sticky two-row header, photo right, content centred | Pass (screenshots) | ⚠ re-check |
 | T-07 | Links | Internal links and assets | AT-07; on host: fetch all 12 pages and every linked asset | No broken links | Pass | Pass: 12 pages 200, 16 linked assets 200, 0 broken |
 | T-08 | Links | External links | Inspect contact links | `mailto:` and `https://t.me/` | Pass: mailto:ad_alzhanov@kbtu.kz, https://t.me/adjansxzd | Pass (same build) |
-| T-09 | Forms | Contact without form | Review | No form, so no input to validate; mailto works | Pass (by design, DD-03) | — |
-| T-10 | Accessibility | Lighthouse a11y | Lighthouse | ≥ 90 | 100 on 4 pages | Same files as local build |
-| T-11 | Accessibility | Keyboard | Tab from top of page (375 px) | Skip link first, visible focus, menu opens with Enter, closes with Esc | Pass: 1st Tab = skip link (shown at top 16px), menu toggle reachable, Enter opens, Esc closes and returns focus | — |
-| T-12 | Accessibility | Reduced motion | Puppeteer with `prefers-reduced-motion: reduce` | No animation | Pass: canvas stays blank with reduce; drawn without it | — |
+| T-09 | Theme | Light/dark switch | System dark → press switch; reload | Light theme applied, `aria-pressed` updated, choice kept after reload | Pass | ⚠ re-check |
+| T-10 | Accessibility | Lighthouse a11y | Lighthouse 12 on kk/ru/en | ≥ 90 | 100 on all 3 pages | — |
+| T-11 | Accessibility | Keyboard | Tab from top (375 px) | Skip link first, visible focus, menu opens with Enter, closes with Esc | Pass | — |
+| T-12 | Accessibility | Reduced motion | Puppeteer `prefers-reduced-motion: reduce` | Track drawn but static; smooth scroll off | Pass: canvas unchanged between frames; moves without the setting | — |
 | T-13 | Compatibility | Browsers | Chrome (desktop, headless), Claude app browser (Chromium) on the deployed site; ⚠ student: open on own phone (Safari/Chrome) and Firefox | Same layout, Kazakh letters render | Pass (Chromium) | Pass (Chromium) |
 | T-14 | Error handling | 404 | Open a missing URL | Trilingual 404 page, status 404 | — | Pass: status 404, kk/ru/en text |
-| T-15 | Error handling | No JavaScript | Puppeteer with JS disabled, 375 px | Content visible, menu visible, language links work | Pass: nav visible, all sections opacity 1, Eng link → /en/about.html | — |
+| T-15 | Error handling | No JavaScript | Puppeteer, JS disabled, 375 px | Content and section nav visible, theme button hidden, language links work | Pass | — |
 | T-16 | Security | HTTPS redirect | Open `http://<subdomain>/en/about.html` | Redirect to https | AT-15 config Pass | Pass: landed on https://…/en/about.html; CSP, X-Frame-Options, nosniff, Referrer-Policy headers present |
 | T-17 | Security | No inline scripts / third-party | AT-13, AT-14 | Pass | Pass | — |
 | T-18 | Privacy | No phone / personal email | AT-12 | Pass | Pass | — |
-| T-19 | Performance | Lighthouse performance | Lighthouse mobile | ≥ 90 | 90–100 | Not measured on host: InfinityFree's first-visit browser check (aes.js cookie) blocks automated tools |
+| T-19 | Performance | Lighthouse performance | Lighthouse 12 | ≥ 90 | 99–100 (kk/ru/en) | Not measurable on host: InfinityFree first-visit check (aes.js) blocks automated tools |
 | T-20 | Deployed | Kazakh/Cyrillic on host | Open each language on public URL | Letters ә ғ қ ң ө ұ ү һ і correct | — | Pass: charset UTF-8, Kazakh letters render, correct lang and title on all 12 pages |
-| T-21 | User test | Another person | Give a classmate 3 tasks: find the high school, switch to Kazakh, find how to contact on phone | Completes without help | — | ⚠ |
+| T-21 | User test | Another person | Give a classmate 3 tasks on a phone: find the high school, switch to Kazakh, find how to contact | Completes without help | — | **Not executed yet (pending).** Required by the brief; to be done by the student before the demo |
 
 ## Traceability
 | AC | Requirement | Tests |
@@ -45,6 +45,7 @@ Lighthouse 12 (headless Chrome) for accessibility, performance, best practices, 
 | AC-08 | NFR-03, US-06 | AT-09 |
 | AC-09 | FR-11, US-07 | T-14 |
 | AC-10 | NFR-05, US-08 | T-16, AT-15 |
+| AC-11 | FR-12, US-09 | T-09, AT-18 |
 
 ## Defects found and corrected
 | ID | Found by | Defect | Fix | Verified |
@@ -54,6 +55,8 @@ Lighthouse 12 (headless Chrome) for accessibility, performance, best practices, 
 | D-03 | Lighthouse | Console 404 for `/favicon.ico` (Best Practices 96) | Added own SVG favicon | Lighthouse 100 |
 | D-04 | Lighthouse | `hreflang` used relative URLs (SEO 91) | Build emits absolute URLs from `SITE_URL` | Lighthouse 100 |
 | D-05 | Test run | AT-14 flagged the site's own `hreflang` links as third-party | Check ignores `rel="alternate"` | AT-14 Pass |
+| D-07 | Puppeteer 375 px | Horizontal scroll on mobile caused by the wide hero canvas | `overflow-x: clip` on `<html>` | T-05 Pass |
+| D-08 | Visual review | Race-track animation drawn off-screen on the wide canvas | Track positioned from the hero box | Screenshot |
 | D-06 | Deployed header check | No `Strict-Transport-Security` header | Added HSTS to `.htaccess` | ⚠ re-check after final upload |
 
 ## Security and dependability review

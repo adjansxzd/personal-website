@@ -100,6 +100,10 @@
     "achievementsTitle": "Achievements",
     "achievements": [
       {
+        "title": "Football tournament.",
+        "text": "Won a trophy with my team at a football tournament (photo at the top of the page)."
+      },
+      {
         "title": "English and Russian language olympiads.",
         "text": "Took part in subject olympiads in English and Russian."
       }
