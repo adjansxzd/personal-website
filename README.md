@@ -7,7 +7,7 @@ A static, three-language (Kazakh / Russian / English) personal website, built th
 ```
 build.mjs            static generator (no dependencies)
 src/layout.html      shared page shell: header, navigation, language switch, footer
-src/pages/*.html     page bodies with {{key}} placeholders
+src/pages/index.html  one-page body (sections) with {{key}} placeholders
 src/i18n/{kk,ru,en}.json   all text content, one file per language
 src/assets/          CSS, JS, images (copied as is)
 src/root/            files copied to the site root: index.html (language redirect), 404.html, .htaccess, robots.txt

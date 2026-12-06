@@ -9,8 +9,8 @@ sequenceDiagram
   B->>B: lang-redirect.js reads localStorage or navigator.languages
   B->>S: GET /ru/index.html
   S-->>B: Russian page (lang="ru")
-  V->>B: Clicks "Қаз"
+  V->>B: Clicks "Қаз" while reading #projects
   B->>JS: click event
-  JS->>B: localStorage.lang = "kk"
-  B->>S: GET /kk/index.html (same page, other language)
+  JS->>B: localStorage.lang = "kk", append #projects to link
+  B->>S: GET /kk/index.html#projects (same section, other language)
   S-->>B: Kazakh page (lang="kk")

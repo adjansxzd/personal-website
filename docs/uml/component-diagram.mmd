@@ -1,16 +1,16 @@
 flowchart LR
   subgraph Source["Repository (src/)"]
     L[layout.html]
-    PG[pages/*.html]
+    PG[pages/index.html]
     I18N["i18n/kk.json · ru.json · en.json"]
-    AS[assets: style.css, main.js, lang-redirect.js]
+    AS[assets: style.css, js-flag.js, main.js, network.js, lang-redirect.js]
     RT[root: index.html, 404.html, .htaccess]
   end
   B[[build.mjs]]
   subgraph Dist["dist/ (release)"]
-    D1["kk/*.html"]
-    D2["ru/*.html"]
-    D3["en/*.html"]
+    D1["kk/index.html"]
+    D2["ru/index.html"]
+    D3["en/index.html"]
     DA[assets/]
   end
   L --> B

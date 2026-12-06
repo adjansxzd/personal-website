@@ -11,7 +11,7 @@
 | Kazakh-, Russian- and English-speaking visitors | Read everything in their own language |
 
 ## 2. Scope
-**In scope:** 4 pages (Home, About, Projects, Contact + Privacy) × 3 languages; responsive layout; static hosting on InfinityFree with HTTPS.
+**In scope:** one scrolling page per language (sections: About, Education, Learning, Beyond class, Projects, Plans, Contact + Privacy) × 3 languages; sticky section navigation; light/dark theme; responsive layout; static hosting on InfinityFree with HTTPS. *(Iteration 2 change: the first version had 4 separate pages.)*
 **Exclusions:** login / private area, contact form, blog, CMS, analytics, comments, paid domain or hosting.
 
 ## 3. Constraints
@@ -32,17 +32,18 @@
 ## 5. Functional requirements
 | ID | Requirement |
 |---|---|
-| FR-01 | The home page shows the owner's name, a short introduction and links to the main sections. |
-| FR-02 | Every page has a language switch (ҚАЗ / РУС / ENG) that opens the same page in the chosen language. |
-| FR-03 | The About page shows education: KBTU, major, and previous high school. |
-| FR-04 | The About page lists completed subjects with a short accurate description of each. |
-| FR-05 | The About page lists hobbies, achievements and extracurricular activities. |
-| FR-06 | The About page describes future study or career plans. |
-| FR-07 | The Projects page lists projects with description, technologies and a link only when safe to publish. |
-| FR-08 | The Contact page shows professional contact links and a privacy statement. |
-| FR-09 | Every page has the same main navigation and marks the current page. |
+| FR-01 | The top of the page shows the owner's name, a short introduction, a photo (optional) and links to the main sections. |
+| FR-02 | The header has a language switch (Қаз / Рус / Eng) that opens the same page and section in the chosen language. |
+| FR-03 | The Education section shows KBTU, major, and previous high school. |
+| FR-04 | The Learning section lists completed and current subjects with a short accurate description of each. |
+| FR-05 | The Beyond class section lists hobbies, achievements and extracurricular activities. |
+| FR-06 | The Plans section describes future study or career plans. |
+| FR-07 | The Projects section lists projects with status, description, area and a link only when safe to publish. |
+| FR-08 | The Contact section shows professional contact links and a privacy statement. |
+| FR-09 | A sticky header with section navigation stays visible while scrolling and highlights the section on screen. |
 | FR-10 | Opening the site root sends the visitor to the saved or browser language, defaulting to Russian. |
 | FR-11 | Unknown URLs show a 404 page in all three languages with links home. |
+| FR-12 | A theme switch toggles light and dark themes; the choice is remembered, and without a choice the system theme is used. |
 
 ## 6. Non-functional requirements
 | ID | Category | Requirement |
@@ -58,10 +59,10 @@
 
 ## 7. User stories and acceptance criteria
 **US-01** As a teacher, I want to see the student's education on one page, so that I can check the required content quickly.
-- AC-01 Given I am on any page, when I click "About", then I see KBTU, the major and the high school.
+- AC-01 Given I am anywhere on the page, when I click "Education" in the sticky header, then the page scrolls to KBTU, the major and the high school, and the link is highlighted.
 
 **US-02** As a Kazakh-speaking visitor, I want to read the site in Kazakh, so that I understand everything.
-- AC-02 Given I am on any page in Russian, when I click "ҚАЗ", then the same page opens in Kazakh with `<html lang="kk">` and translated title and navigation.
+- AC-02 Given I am reading a section in Russian, when I click "Қаз", then the same section opens in Kazakh with `<html lang="kk">` and translated title and navigation.
 - AC-03 Given I chose a language, when I come back to the site root later, then I land on that language.
 
 **US-03** As a mobile visitor, I want a menu that fits my screen, so that I can navigate with one hand.
@@ -80,6 +81,9 @@
 **US-07** As a visitor who mistypes a URL, I want a helpful error page, so that I don't get lost.
 - AC-09 Given a URL that does not exist, when I open it, then I see the 404 page with links to the home page in three languages.
 
+**US-09** As a visitor reading at night, I want a dark theme, so that the page is comfortable to read.
+- AC-11 Given the light theme, when I press the theme switch, then the dark theme is applied and stays after reload.
+
 **US-08** As the owner, I want my site to be served securely, so that visitors trust it.
 - AC-10 Given I open `http://<subdomain>/`, then I am redirected to `https://`.
 
@@ -94,11 +98,13 @@
 | Must | Tests, traceability, user test with another person | T6 | 2 |
 | Should | Agentic code review and fixes | T7 | 2 |
 | Should | Animations (reveal on scroll, reduced-motion safe) | Enhancement | 1 |
-| Could | Photo, dark theme polish | — | 2 |
+| Must | Single-page layout with sticky section nav (owner feedback, iteration 2) | FR-09 | 2 |
+| Should | Light/dark theme toggle (owner feedback) | FR-12, US-09 | 2 |
+| Could | Photo | FR-01 | 2 |
 | Won't | Login, contact form, blog | Exclusions | — |
 
 **Iteration 1 (4 Dec):** requirements, design, first generated version, content.
-**Iteration 2 (5–6 Dec):** deployment, testing, review, fixes, report.
+**Iteration 2 (5–6 Dec):** deployment, testing, review, fixes, report; after comparing with other student portfolios, changed to a single page with sticky section navigation, added a theme switch and two ML projects.
 
 ### Checkpoint log
 | Checkpoint | Date | Feedback | What changed |

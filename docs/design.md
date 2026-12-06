@@ -5,69 +5,76 @@ Editable Mermaid sources: `docs/uml/sitemap.mmd`, `docs/uml/component-diagram.mm
 ## Sitemap
 ```mermaid
 graph TD
-  R["/ (language redirect)"] --> KK["/kk/"]
-  R --> RU["/ru/"]
-  R --> EN["/en/"]
-  RU --> H[index.html — Home]
-  RU --> A[about.html — Education, subjects, activities, achievements, hobbies, plans]
-  RU --> P[projects.html — Projects]
-  RU --> C["contact.html — Contact + #privacy"]
-  X["/404.html"]
+  R["/ (language redirect)"] --> KK["/kk/index.html"]
+  R --> RU["/ru/index.html"]
+  R --> EN["/en/index.html"]
+  RU --> S1["#top — About (intro, photo, now)"]
+  RU --> S2["#education"]
+  RU --> S3["#learning — subjects"]
+  RU --> S4["#beyond — activities, achievements, hobbies"]
+  RU --> S5["#projects"]
+  RU --> S6["#plans"]
+  RU --> S7["#contact + #privacy"]
+  X["/404.html (trilingual)"]
 ```
-`/kk/` and `/en/` have the same four pages.
+`/kk/` and `/en/` have the same sections. *Iteration 1 had four separate pages (Home, About, Projects, Contact); iteration 2 merged them into one scrolling page (DD-05).*
 
 ## Wireframes (low fidelity)
-Desktop (≥ 721 px):
+Desktop (≥ 721 px), sticky header:
 ```
-+--------------------------------------------------------------+
-| Name                Home About Projects Contact | Қаз Рус Eng |
-+--------------------------------------------------------------+
-|            Hi, I'm                                            |
-|            NAME (h1)                                          |
-|            Short introduction ...                             |
-|            [About me]  (My projects)                          |
-|            Now: • ... • ...                                   |
-+--------------------------------------------------------------+
-| © 2026 Name · Privacy                                         |
-+--------------------------------------------------------------+
++----------------------------------------------------------------+
+| [AA] Name                           Қаз Рус Eng   (◐ Dark)     |
+| (About) Education  Learning  Beyond  Projects  Plans  Contact  |  <- sticky, current section highlighted
++----------------------------------------------------------------+
+|  Hi, I'm                                          ( photo )    |
+|  NAME (h1)                                                     |
+|  KBTU student · future ML engineer                             |
+|  Intro ...                                                     |
+|  [My projects] (Get in touch)                                  |
+|  ┌ NOW ───────────────┐                                        |
+|  └────────────────────┘                                        |
+|----------------------------------------------------------------|
+|  01 Education   timeline                                       |
+|  02 Learning    cards + "coming next" tags                     |
+|  03 Beyond      activities | hobbies                           |
+|  04 Projects    status cards                                   |
+|  05 Plans  ·  06 Contact + privacy                             |
++----------------------------------------------------------------+
 ```
 Mobile (≤ 720 px):
 ```
 +----------------------+
-| Name            [☰]  |
+| [AA] Қаз Рус Eng ◐ ☰ |  <- sticky
 +----------------------+
 | (menu open:)         |
-|  Home                |
-|  About               |
-|  Projects            |
-|  Contact             |
-|  Қаз  Рус  Eng       |
+|  About … Contact     |
 +----------------------+
+| ( photo )            |
 | NAME                 |
 | Intro ...            |
-| [About me]           |
-| (My projects)        |
+| [My projects]        |
+| 01 Education ...     |
 +----------------------+
 ```
 
 ## Architecture
-Build-time static site generation. `build.mjs` (Node, no dependencies) merges `src/layout.html` + `src/pages/<page>.html` with `src/i18n/<lang>.json` and writes `dist/<lang>/<page>.html`. The `dist/` folder is uploaded to InfinityFree `htdocs/`. In the browser, `main.js` only adds the mobile menu, remembers the language and runs reveal animations.
+Build-time static site generation. `build.mjs` (Node, no dependencies) merges `src/layout.html` + `src/pages/index.html` with `src/i18n/<lang>.json` and writes `dist/<lang>/index.html`. The `dist/` folder is uploaded to InfinityFree `htdocs/`. In the browser, `js-flag.js` applies the saved theme before first paint; `main.js` adds the theme switch, mobile menu, scroll spy, language memory and reveal animations; `network.js` draws the hero animation.
 
 ### Component diagram
 ```mermaid
 flowchart LR
   subgraph Source["Repository (src/)"]
     L[layout.html]
-    PG[pages/*.html]
+    PG[pages/index.html]
     I18N["i18n/kk.json · ru.json · en.json"]
-    AS[assets: style.css, main.js, lang-redirect.js]
+    AS[assets: style.css, js-flag.js, main.js, network.js, lang-redirect.js]
     RT[root: index.html, 404.html, .htaccess]
   end
   B[[build.mjs]]
   subgraph Dist["dist/ (release)"]
-    D1["kk/*.html"]
-    D2["ru/*.html"]
-    D3["en/*.html"]
+    D1["kk/index.html"]
+    D2["ru/index.html"]
+    D3["en/index.html"]
     DA[assets/]
   end
   L --> B
@@ -93,18 +100,21 @@ sequenceDiagram
   B->>B: lang-redirect.js reads localStorage or navigator.languages
   B->>S: GET /ru/index.html
   S-->>B: Russian page (lang="ru")
-  V->>B: Clicks "Қаз"
+  V->>B: Clicks "Қаз" while reading #projects
   B->>JS: click event
-  JS->>B: localStorage.lang = "kk"
-  B->>S: GET /kk/index.html (same page, other language)
+  JS->>B: localStorage.lang = "kk", append #projects to link
+  B->>S: GET /kk/index.html#projects (same section, other language)
   S-->>B: Kazakh page (lang="kk")
 ```
 
 ## Navigation and language switching
-Each generated page links to the same page in the other two languages (`../kk/about.html`). The switch is a set of plain links, so it works without JavaScript, is indexable and keeps the visitor on the same page. The current page and language are marked with `aria-current`.
+The sticky header holds section links (`#education`, `#projects`, …). CSS `scroll-padding-top` keeps headings visible below the header; smooth scrolling is turned off for reduced-motion users. A scroll spy marks the section on screen with `aria-current`. The language switch links to the same page in the other languages; JavaScript appends the current `#section`, and without JavaScript the links still work. On mobile the section list folds into a menu button (Esc closes it).
+
+## Theme
+Colours are CSS custom properties. Without a saved choice the page follows `prefers-color-scheme`. The switch sets `data-theme` on `<html>` and stores it in `localStorage`; `js-flag.js` reapplies it synchronously in `<head>` so there is no flash of the wrong theme.
 
 ## Storage
-No database and no server-side storage. Content is in JSON files in the repository. The only client storage is one `localStorage` key, `lang`.
+No database and no server-side storage. Content is in JSON files in the repository. The only client storage is two `localStorage` keys: `lang` and `theme`.
 
 ## Design decisions and trade-offs
 | ID | Decision | Alternatives | Trade-off |
@@ -112,7 +122,9 @@ No database and no server-side storage. Content is in JSON files in the reposito
 | DD-01 | Pre-generate a separate HTML file per language | Client-side JS translation of one page | + works without JS, correct `lang` and `<title>` per URL, SEO-friendly, shareable links. − Must rebuild after every text change; 12 files instead of 4. |
 | DD-02 | Own 80-line generator instead of a framework (Hugo, Astro, React) | Static site generator or SPA framework | + no dependencies to audit, easy to explain at the demo. − Fewer features (no partials, no image processing). |
 | DD-03 | No contact form, links only | PHP form with mail() | + no spam, no input-handling risk, no personal data stored. − Visitors must use their own mail or messenger. |
-| DD-04 | No CSS framework, CSS custom properties | Bootstrap / Tailwind | + small (< 5 KB), full control over look. − More hand-written CSS. |
+| DD-04 | No CSS framework, CSS custom properties | Bootstrap / Tailwind | + small (< 10 KB), full control over look, themes are just variable sets. − More hand-written CSS. |
+| DD-05 | One scrolling page with sticky section navigation (iteration 2) | Four separate pages (iteration 1) | + visitor sees the whole story by scrolling, nav always visible, fewer files. − Longer page; deep links use #anchors; scroll spy needs JS (degrades to plain anchors). |
+| DD-06 | Theme switch with system default | Dark only / light only | + respects system setting and user choice. − Two colour sets to check for contrast. |
 
 ## Reused components
 | Component | Source | License |
