@@ -1,0 +1,23 @@
+flowchart LR
+  subgraph Source["Repository (src/)"]
+    L[layout.html]
+    PG[pages/*.html]
+    I18N["i18n/kk.json · ru.json · en.json"]
+    AS[assets: style.css, main.js, lang-redirect.js]
+    RT[root: index.html, 404.html, .htaccess]
+  end
+  B[[build.mjs]]
+  subgraph Dist["dist/ (release)"]
+    D1["kk/*.html"]
+    D2["ru/*.html"]
+    D3["en/*.html"]
+    DA[assets/]
+  end
+  L --> B
+  PG --> B
+  I18N --> B
+  B --> D1 & D2 & D3
+  AS --> DA
+  RT --> Dist
+  Dist -->|FTP / File Manager| IF[(InfinityFree htdocs, HTTPS)]
+  IF --> BR[Visitor's browser]

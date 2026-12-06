@@ -34,7 +34,7 @@
 | Phone number, home address, date of birth | Omitted | Brief forbids; not needed |
 | Grades, transcripts, student ID, IIN | Omitted | Brief forbids |
 | Olympiad results/certificates | Omitted | No document published; claim limited to participation |
-| Photos of the owner | ⚠ not provided yet | If added: one photo, owner only |
+| Photos of the owner | Omitted | Not needed for the brief; avoids publishing a face image. Can be added later (one photo, owner only) |
 | Photos or names of other people (camp participants, classmates) | Omitted | No permission obtained |
 
 ## Privacy and ethical risk assessment

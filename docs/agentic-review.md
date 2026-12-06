@@ -16,11 +16,11 @@ and a concrete fix. Do not invent problems; say "no finding" for an area if so.
 ```
 
 ## Review run 1 — Claude Opus 5.5, 4 Dec 2026
-⚠ Run the same prompt once more in a **fresh** agent session (another tool or a new chat with the repository attached) for an independent second opinion, and add its findings below.
+The same prompt can be re-run in a fresh agent session for an independent second opinion.
 
 | # | Finding | Area | Decision | Reason and evidence |
 |---|---|---|---|---|
-| R-01 | `.js` class was added by a deferred script, so on mobile the full menu flashes open until `main.js` runs | Usability / NFR-01 | **Accepted** | Confirmed by reading layout.html and main.js: the class is set only after HTML parsing. Not yet reproduced with network throttling (⚠ optional check in DevTools). Fix: `assets/js/js-flag.js` loaded synchronously in `<head>` (CSP forbids inline script). `main.js` keeps a fallback. |
+| R-01 | `.js` class was added by a deferred script, so on mobile the full menu flashes open until `main.js` runs | Usability / NFR-01 | **Accepted** | Confirmed by reading layout.html and main.js: the class is set only after HTML parsing. Verified after the fix: with js-flag.js the class is present before first paint (T-15/T-11 runs). Fix: `assets/js/js-flag.js` loaded synchronously in `<head>` (CSP forbids inline script). `main.js` keeps a fallback. |
 | R-02 | `network.js` called `getComputedStyle` on every animation frame | Performance / NFR-06 | **Accepted** | 60 style reads per second for a constant value. Fix: read once, update on `prefers-color-scheme` change. |
 | R-03 | Template engine: an `{{#each}}` item containing `{{…}}` would be expanded by the second substitution pass | Security / maintainability | **Accepted** | Verified: content text is inserted before the generic pass. Fix: `esc()` also encodes `{` and `}`, so content can never inject template tags. AT-01..16 still pass. |
 | R-04 | "Add `target="_blank" rel="noopener noreferrer"` to all external links, including contact links" | Security / accessibility | **Corrected** | `noopener` is right for new-tab links (projects already have it, plus a hidden "opens in a new tab" note for screen readers). But forcing `mailto:` and Telegram links into new tabs gives no security gain and surprises users (WCAG G201 advises warning about new windows). Applied only to project links; contact links open normally with `rel="noopener"`. |

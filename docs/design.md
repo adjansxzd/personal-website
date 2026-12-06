@@ -1,5 +1,7 @@
 # T3. Software design
 
+Editable Mermaid sources: `docs/uml/sitemap.mmd`, `docs/uml/component-diagram.mmd` (component diagram), `docs/uml/sequence-language-switch.mmd` (sequence diagram).
+
 ## Sitemap
 ```mermaid
 graph TD
@@ -117,4 +119,4 @@ No database and no server-side storage. Content is in JSON files in the reposito
 |---|---|---|
 | System font stack | OS fonts, not downloaded | n/a |
 | Mermaid syntax for diagrams | mermaid.js.org | MIT |
-| ⚠ add any icons or photos here | | |
+| Icons and photos | none used; favicon drawn for this site | MIT (with code) |

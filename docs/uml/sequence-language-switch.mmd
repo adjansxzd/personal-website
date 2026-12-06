@@ -1,0 +1,16 @@
+sequenceDiagram
+  actor V as Visitor
+  participant B as Browser
+  participant JS as main.js
+  participant S as InfinityFree server
+  V->>B: Opens https://site/
+  B->>S: GET /index.html
+  S-->>B: Redirect page
+  B->>B: lang-redirect.js reads localStorage or navigator.languages
+  B->>S: GET /ru/index.html
+  S-->>B: Russian page (lang="ru")
+  V->>B: Clicks "Қаз"
+  B->>JS: click event
+  JS->>B: localStorage.lang = "kk"
+  B->>S: GET /kk/index.html (same page, other language)
+  S-->>B: Kazakh page (lang="kk")
