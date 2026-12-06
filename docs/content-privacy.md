@@ -14,11 +14,12 @@
 | Hobbies: books, football, basketball, table tennis | About | ✓ | ✓ | ✓ | Owner |
 | Future plans: ML engineer | About | ✓ | ✓ | ✓ | Owner |
 | Project: this website | Projects | ✓ | ✓ | ✓ | Owner |
-| Contacts: KBTU email, Telegram | Contact | ✓ | ✓ | ✓ | Owner |
+| Contacts: KBTU email, GitHub profile, Telegram | Contact | ✓ | ✓ | ✓ | Owner |
 | Privacy statement | Contact | ✓ | ✓ | ✓ | Written for this site |
 | Favicon (network icon, SVG) | all | — | — | — | Drawn in code for this site, MIT with the code |
 | Hero network animation | Home | — | — | — | Written for this site (network.js), MIT |
-| Photos, certificates | — | — | — | — | None published |
+| Portrait photo (football pitch, holding a trophy) | Top of page | alt text in kk/ru/en | | | Owner's own photo, supplied by the owner; cropped to the owner, metadata removed by re-encoding |
+| Certificates | — | — | — | — | None published |
 
 ## Classification of personal details
 | Detail | Class | Reason |
@@ -34,8 +35,9 @@
 | Phone number, home address, date of birth | Omitted | Brief forbids; not needed |
 | Grades, transcripts, student ID, IIN | Omitted | Brief forbids |
 | Olympiad results/certificates | Omitted | No document published; claim limited to participation |
-| Photos of the owner | Omitted | Not needed for the brief; avoids publishing a face image. Can be added later (one photo, owner only) |
-| Photos or names of other people (camp participants, classmates) | Omitted | No permission obtained |
+| Photo of the owner | Public | Owner chose to publish it. Cropped tightly so that other people in the background are not identifiable; EXIF/location metadata stripped (re-encoded JPEG) |
+| GitHub username (adjansxzd) | Public | Professional profile, owner's choice |
+| Photos or names of other people (camp participants, classmates, players in the photo background) | Omitted | No permission obtained; background figures cropped out or too small to identify |
 
 ## Privacy and ethical risk assessment
 | Risk | Assessment | Control |
@@ -49,4 +51,4 @@
 | Visitor tracking | None | No cookies, analytics or third-party requests (AT-14) |
 
 ## Contact method
-Contact page shows the KBTU email (`mailto:`) and Telegram username only. No form, so the site stores no visitor data.
+The Contact section shows the KBTU email (`mailto:`), the GitHub profile and the Telegram username only. No form, so the site stores no visitor data.

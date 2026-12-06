@@ -46,7 +46,12 @@
       }
     ],
     "ctaContact": "Связаться",
-    "photo": []
+    "photo": [
+      {
+        "src": "../assets/img/portrait.jpg",
+        "alt": "Адильжан на футбольном поле с кубком"
+      }
+    ]
   },
   "about": {
     "eduTitle": "Образование",
@@ -167,6 +172,10 @@
       {
         "label": "Почта: ad_alzhanov@kbtu.kz",
         "url": "mailto:ad_alzhanov@kbtu.kz"
+      },
+      {
+        "label": "GitHub: adjansxzd",
+        "url": "https://github.com/adjansxzd"
       },
       {
         "label": "Telegram: @adjansxzd",

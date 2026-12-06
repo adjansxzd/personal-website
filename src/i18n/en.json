@@ -46,7 +46,12 @@
       }
     ],
     "ctaContact": "Get in touch",
-    "photo": []
+    "photo": [
+      {
+        "src": "../assets/img/portrait.jpg",
+        "alt": "Adilzhan on a football pitch holding a trophy"
+      }
+    ]
   },
   "about": {
     "eduTitle": "Education",
@@ -167,6 +172,10 @@
       {
         "label": "Email: ad_alzhanov@kbtu.kz",
         "url": "mailto:ad_alzhanov@kbtu.kz"
+      },
+      {
+        "label": "GitHub: adjansxzd",
+        "url": "https://github.com/adjansxzd"
       },
       {
         "label": "Telegram: @adjansxzd",

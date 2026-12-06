@@ -46,7 +46,12 @@
       }
     ],
     "ctaContact": "Байланысу",
-    "photo": []
+    "photo": [
+      {
+        "src": "../assets/img/portrait.jpg",
+        "alt": "Әділжан футбол алаңында кубокпен"
+      }
+    ]
   },
   "about": {
     "eduTitle": "Білім",
@@ -167,6 +172,10 @@
       {
         "label": "Пошта: ad_alzhanov@kbtu.kz",
         "url": "mailto:ad_alzhanov@kbtu.kz"
+      },
+      {
+        "label": "GitHub: adjansxzd",
+        "url": "https://github.com/adjansxzd"
       },
       {
         "label": "Telegram: @adjansxzd",
