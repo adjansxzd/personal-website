@@ -12,12 +12,13 @@
 ```
 build.mjs                 static generator (≈90 lines, no dependencies)
 src/layout.html           shared shell: skip link, header, nav, language switch, footer
-src/pages/*.html          index, about, projects, contact (templates)
+src/pages/index.html      one scrolling page with sections (template)
 src/i18n/{kk,ru,en}.json  all text, one file per language (content separate from presentation)
 src/assets/css/style.css  design tokens, responsive layout, dark mode, reduced motion
-src/assets/js/            js-flag.js, main.js (menu, language memory, reveal), network.js (hero canvas), lang-redirect.js
+src/assets/js/            js-flag.js (theme/JS flag), main.js (theme switch, menu, scroll spy, language memory, reveal), track.js (race-track hero), lang-redirect.js
+src/assets/img/           favicon.svg, portrait.jpg
 src/root/                 index.html (language redirect), 404.html, .htaccess, robots.txt
-tests/check.mjs           16 automated checks on dist/
+tests/check.mjs           18 automated checks on dist/
 docs/                     report sources, Mermaid diagrams, screenshots
 README.md, AGENTS.md, LICENSE (MIT for code)
 ```
@@ -33,7 +34,15 @@ README.md, AGENTS.md, LICENSE (MIT for code)
 | 21ee887 | Record deployed-site test results and launch screenshots; add HSTS header |
 | 310f2a0 | Apply code review fixes: early js flag, cached canvas colour, brace escaping; document review and AI log |
 | 1ba23a0 | Correct evidence wording in review R-01 |
-| (next) | Report, AI evidence, demo file; release tag v1.0 |
+| 9f88fd5 | Add implementation, launch, AI evidence and reflection documents; report screenshots |
+| 8f0f41a | Record browser-driven manual tests; export Mermaid sources; resolve report placeholders |
+| 2013d5d | Single-page layout with sticky section navigation, scroll spy, light/dark theme toggle, ML projects, photo slot |
+| ec6c991 | Update requirements, design and UML for single-page layout and theme switch |
+| 178bea4 | Replace network animation with race-track animation (own concept, F1 project theme) |
+| 8d47d0c | Add portrait photo (cropped, metadata stripped) and GitHub contact link |
+| 672b673 | Add football trophy achievement; update test results, defects and traceability for final build |
+| 554b947 | Remove duplicated intro text; record user test; add exchange 7 and overall evaluation to AI evidence |
+| (final) | Final report and evidence; tag v1.0 |
 
 ## Inspection of generated files
 - **Dependencies:** none at runtime or build time (Node.js standard library only). No CDN, no fonts, no packages to remove.

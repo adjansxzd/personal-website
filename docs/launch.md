@@ -5,7 +5,7 @@
 | Public URL | https://24b031632.freedev.app |
 | Hosting | InfinityFree free plan, free subdomain `24b031632.freedev.app` (no purchase) |
 | Upload method | InfinityFree Online File Manager → `htdocs/` (contents of `dist/`) |
-| Launch date | 4 December 2026 |
+| Launch date | 4 December 2026 (v1, four pages); final single-page version 6 December 2026 |
 | Final commit | see 04_Demo.txt (tag `v1.0`) |
 | HTTPS | System-wide certificate on InfinityFree free subdomains; HTTP → HTTPS redirect verified |
 
