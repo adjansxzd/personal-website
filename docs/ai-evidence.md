@@ -18,7 +18,7 @@ Prompts are my exact messages. Responses are copied in full from the thread. Onl
 | 5 | 2026-12-04 17:48 | Deployment, debugging and review | Release build for my subdomain, upload steps, deployed-site checks, HSTS fix, agentic code review (commits 21ee887, 310f2a0) | Missing HSTS header; review suggestions R-04 and R-05 did not fit requirements | HSTS added; R-04 corrected, R-05 rejected | Checked the public URL in the browser: 12 pages, links, 404, HTTPS, mobile |
 | 6 | 2026-12-04 17:56 | Planning / review of completeness | Full status list of all tasks against the PDF | Repository access missing for the Claude GitHub app | Granted access; repo pushed | Compared the list with the PDF myself |
 | 7 | 2026-12-06 11:43 | Design change | Single page with sticky section nav, light/dark theme, ML projects; later own race-track animation, photo, GitHub link | Similar ML theme to a classmate's site; mobile horizontal scroll; duplicated text in the introduction | Replaced the animation with my own idea; asked to remove the duplicated text | Browser tests (21/21 section links, theme, mobile, no-JS), Lighthouse 99–100 |
-| 8 | 2026-12-06 17:42 | Implementation / fixes | Name localised in ru/kk; F1 animation moved into the F1 project card; new football animation in the football card (commit 6c7a91b) | Name did not change between languages; theme report needed clarification (the theme is kept across languages on purpose; likely the cached old version) | Asked for the changes and checked them | 19/19 checks; screenshots in light and dark theme |
+| 8 | 2026-12-06 17:42 | Implementation / fixes | Name localised in ru/kk; F1 animation moved into the F1 project card; new football animation in the football card (commit 6c7a91b); soft home-screen gradient chosen from 4 previews | Name did not change between languages; theme report needed clarification (the theme is kept across languages on purpose; likely the cached old version) | Asked for the changes and checked them | 19/19 checks; screenshots in light and dark theme |
 
 ## My overall evaluation
 
@@ -368,7 +368,7 @@ site-upload.zip снова обновлён, так что перезалей е
 
 Про тему на казахском: тема специально запоминается при смене языка. Если у тебя после переключения показывалась старая тема или старый дизайн, скорее всего это кэш браузера. После новой заливки сделай Ctrl+Shift+R.
 
-*(The assistant then offered four options for the home screen on a choice card: keep it clean, a typing role line, a soft gradient, or a telemetry-style board.)*
+*(The assistant then offered four options for the home screen on a choice card: keep it clean, a typing role line, a soft gradient, or a telemetry-style board. I asked to see them, looked at screenshots of each on my site, and chose the soft gradient with the note «давай так, но чтобы не сильно глаза резало» (make it gentle on the eyes). It was made low-contrast, drifting slowly and following the mouse a little on desktop.)*
 
 ### My evaluation
 

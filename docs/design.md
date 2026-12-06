@@ -58,7 +58,7 @@ Mobile (≤ 720 px):
 ```
 
 ## Architecture
-Build-time static site generation. `build.mjs` (Node, no dependencies) merges `src/layout.html` + `src/pages/index.html` with `src/i18n/<lang>.json` and writes `dist/<lang>/index.html`. The `dist/` folder is uploaded to InfinityFree `htdocs/`. In the browser, `js-flag.js` applies the saved theme before first paint; `main.js` adds the theme switch, mobile menu, scroll spy, language memory and reveal animations; `project-anim.js` draws small animations inside the two ML project cards (F1 circuit, football pitch).
+Build-time static site generation. `build.mjs` (Node, no dependencies) merges `src/layout.html` + `src/pages/index.html` with `src/i18n/<lang>.json` and writes `dist/<lang>/index.html`. The `dist/` folder is uploaded to InfinityFree `htdocs/`. In the browser, `js-flag.js` applies the saved theme before first paint; `main.js` adds the theme switch, mobile menu, scroll spy, language memory and reveal animations; `project-anim.js` draws small animations inside the two ML project cards (F1 circuit, football pitch), and the home screen has a soft background glow (CSS gradient that drifts slowly and follows the mouse a little on desktop; off with reduced motion).
 
 ### Component diagram
 ```mermaid

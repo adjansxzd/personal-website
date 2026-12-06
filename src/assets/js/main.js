@@ -67,6 +67,18 @@
     spy();
   }
 
+  // --- Hero glow follows the pointer a little (desktop mouse only, motion allowed) ---
+  var hero = document.querySelector('.hero');
+  if (hero && window.matchMedia && matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var raf = 0, px = 0, py = 0;
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      px = ((e.clientX - r.left) / r.width - 0.5) * 60; py = ((e.clientY - r.top) / r.height - 0.5) * 40;
+      if (!raf) raf = requestAnimationFrame(function () { hero.style.setProperty('--mx', px.toFixed(1) + 'px'); hero.style.setProperty('--my', py.toFixed(1) + 'px'); raf = 0; });
+    });
+    hero.addEventListener('pointerleave', function () { hero.style.setProperty('--mx', '0px'); hero.style.setProperty('--my', '0px'); });
+  }
+
   // --- Reveal sections on scroll ---
   var items = document.querySelectorAll('.reveal');
   if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('visible'); }); return; }
