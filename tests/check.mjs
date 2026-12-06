@@ -23,7 +23,7 @@ const broken = [];
 for (const x of all) for (const [, href] of x.html.matchAll(/(?:href|src)="([^"#]+)(?:#[^"]*)?"/g)) {
   if (/^(https:|mailto:)/.test(href)) continue;
   if (/^http:/.test(href)) { broken.push(`${x.file}: insecure ${href}`); continue; }
-  const target = normalize(join(dirname(x.file), href));
+  const target = normalize(join(dirname(x.file), href.split('?')[0]));
   if (!existsSync(target) || !statSync(target).isFile()) broken.push(`${x.file}: ${href}`);
 }
 t('AT-07', 'all internal links and assets resolve; no http:// links', !broken.length, broken.join('; '));
@@ -46,6 +46,8 @@ t('AT-16', 'largest HTML page under 30 KB', size < 30000, `${size} bytes`);
 const badAnchors = all.flatMap((x) => [...x.html.matchAll(/href="#([^"]+)"/g)].filter((m) => !x.html.includes(`id="${m[1]}"`)).map((m) => `${x.file}#${m[1]}`));
 t('AT-17', 'every in-page #anchor has a matching id', !badAnchors.length, badAnchors.join());
 t('AT-18', 'theme toggle has both labels in every language', all.every((x) => /data-label-dark="[^"]+" data-label-light="[^"]+"/.test(x.html)));
+
+t('AT-19', 'local CSS/JS/images carry a cache-busting ?v= hash', all.every((x) => [...x.html.matchAll(/(?:href|src)="(\.\.\/assets\/[^"]+)"/g)].every((m) => /\?v=[0-9a-f]{8}$/.test(m[1]))));
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

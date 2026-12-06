@@ -2,6 +2,7 @@
 // No dependencies. Run: node build.mjs
 import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
 
 const LANGS = ['kk', 'ru', 'en'];
 const DEFAULT_LANG = 'ru';
@@ -18,6 +19,10 @@ const esc = (s) => String(s)
 const get = (obj, path) => path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
 
 const problems = [];
+
+// Cache busting: ../assets/x.css -> ../assets/x.css?v=<content hash>, so returning visitors never get stale CSS/JS/images
+const bust = (html) => html.replace(/(\.\.\/assets\/[\w\/.-]+\.(?:css|js|svg|jpg|png|webp))"/g, (_, url) =>
+  `${url}?v=${createHash('sha256').update(readFileSync(join(SRC, url.replace('../', '')))).digest('hex').slice(0, 8)}"`);
 
 function render(tpl, ctx, lang, where) {
   // {{#each list.key}} ... {{/each}}  — inside, {{.field}} refers to the item
@@ -69,7 +74,7 @@ for (const lang of LANGS) {
       ? LANGS.map((l) => `  <link rel="alternate" hreflang="${l}" href="${SITE_URL}/${l}/${page}.html">`).join('\n')
       : '');
     html = html.replaceAll('%PAGE%', page);
-    writeFileSync(join(OUT, lang, `${page}.html`), render(html, ctx, lang, page));
+    writeFileSync(join(OUT, lang, `${page}.html`), bust(render(html, ctx, lang, page)));
   }
 }
 

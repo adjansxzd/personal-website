@@ -3,7 +3,7 @@
 ## How to run
 ```bash
 SITE_URL=https://<subdomain> node build.mjs --strict   # build fails on missing keys, TODO text, unsafe URLs
-node tests/check.mjs                                     # 18 automated checks (AT-xx)
+node tests/check.mjs                                     # 19 automated checks (AT-xx)
 ```
 Lighthouse 12 (headless Chrome) for accessibility, performance, best practices, SEO.
 
@@ -58,7 +58,8 @@ Lighthouse 12 (headless Chrome) for accessibility, performance, best practices, 
 | D-07 | Puppeteer 375 px | Horizontal scroll on mobile caused by the wide hero canvas | `overflow-x: clip` on `<html>` | T-05 Pass |
 | D-09 | Student review | Introduction repeated the course list already shown in "Now" | Shortened the introduction in kk/ru/en | Screenshot |
 | D-08 | Visual review | Race-track animation drawn off-screen on the wide canvas | Track positioned from the hero box | Screenshot |
-| D-06 | Deployed header check | No `Strict-Transport-Security` header | Added HSTS to `.htaccess` | ⚠ re-check after final upload |
+| D-10 | Deployed check (6 Dec) | Returning visitors got the old CSS/JS from browser cache after the redesign, so the theme switch and section nav did not work until a hard reload | Build adds a content hash to every asset URL (`style.css?v=…`); `.htaccess` sends `Cache-Control: no-cache` for HTML; new check AT-19 | AT-19 Pass; ⚠ re-check after upload |
+| D-06 | Deployed header check | No `Strict-Transport-Security` header | Added HSTS to `.htaccess` | Pass on 6 Dec: `max-age=31536000` |
 
 ## Security and dependability review
 - **HTTPS:** `.htaccess` redirects HTTP to HTTPS; InfinityFree free subdomains use a system-wide certificate (custom SSL not supported on free subdomains). Verified on 4 Dec 2026. HSTS header added after the first deploy check found it missing (D-06).
