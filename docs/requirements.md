@@ -107,11 +107,11 @@
 **Iteration 2 (5–6 Dec):** deployment, testing, review, fixes, report; after comparing with other student portfolios, changed to a single page with sticky section navigation, added a theme switch and two ML projects.
 
 ### Checkpoint log
-No teacher checkpoint feedback was recorded during this project. Changes between iterations came from my own review and testing (see Iteration 2 above).
+No teacher supervision checkpoints were held during this project, so there is no checkpoint feedback to record. Changes between iterations came from my own review and testing (see Iteration 2 above).
 | Checkpoint | Date | Feedback | What changed |
 |---|---|---|---|
-| #01 Requirements | not recorded | — | — |
-| #02 Design | not recorded | — | — |
-| #03 Prototype | not recorded | — | — |
-| #04 Quality | not recorded | — | — |
-| #05 Launch | not recorded | — | — |
+| #01 Requirements | not held | — | — |
+| #02 Design | not held | — | — |
+| #03 Prototype | not held | — | — |
+| #04 Quality | not held | — | — |
+| #05 Launch | not held | — | — |

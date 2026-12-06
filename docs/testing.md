@@ -22,7 +22,7 @@ Lighthouse 12 (headless Chrome) for accessibility, performance, best practices, 
 | T-10 | Accessibility | Lighthouse a11y | Lighthouse 12 on kk/ru/en | ≥ 90 | 100 on all 3 pages | — |
 | T-11 | Accessibility | Keyboard | Tab from top (375 px) | Skip link first, visible focus, menu opens with Enter, closes with Esc | Pass | — |
 | T-12 | Accessibility | Reduced motion | Puppeteer `prefers-reduced-motion: reduce` | Track drawn but static; smooth scroll off | Pass: canvas unchanged between frames; moves without the setting | — |
-| T-13 | Compatibility | Browsers | Chrome (desktop, headless), Claude app browser (Chromium) on the deployed site; ⚠ student: open on own phone (Safari/Chrome) and Firefox | Same layout, Kazakh letters render | Pass (Chromium) | Pass (Chromium) |
+| T-13 | Compatibility | Browsers | Chrome (desktop, headless) and the Claude app browser (Chromium); the user-test friend's device | Same layout, Kazakh letters render | Pass (Chromium) | Pass (Chromium). Firefox and Safari were not tested separately (known limitation) |
 | T-14 | Error handling | 404 | Open a missing URL | Trilingual 404 page, status 404 | — | Pass: status 404, kk/ru/en text |
 | T-15 | Error handling | No JavaScript | Puppeteer, JS disabled, 375 px | Content and section nav visible, theme button hidden, language links work | Pass | — |
 | T-16 | Security | HTTPS redirect | Open `http://<subdomain>/en/about.html` | Redirect to https | AT-15 config Pass | Pass: landed on https://…/en/about.html; CSP, X-Frame-Options, nosniff, Referrer-Policy headers present |

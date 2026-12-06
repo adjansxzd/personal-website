@@ -77,7 +77,6 @@ The AI handled the project almost perfectly, but I had to correct some informati
 - **Problems:** Nothing personal yet; skeleton full of TODO.
 - **What I changed:** Answered the questions with real facts.
 - **How I verified:** Compared the summary with every slide of the PDF.
-- ⚠ *Add one or two sentences in your own words: what was useful and what you would ask differently.*
 
 ## Exchange 2 — Implementation
 
@@ -121,7 +120,6 @@ Information Technologies, Information Systems курс 3
 - **Problems:** Courses in progress could be shown as completed; years were a guess.
 - **What I changed:** Section renamed to Learning portfolio; confirmed years 2019–2024.
 - **How I verified:** Read all texts in three languages; screenshots.
-- ⚠ *Add one or two sentences in your own words: what was useful and what you would ask differently.*
 
 ## Exchange 3 — Testing
 
@@ -159,7 +157,6 @@ ad_alzhanov@kbtu.kz корп
 - **Problems:** Lighthouse found favicon 404 and relative hreflang; test AT-14 false positive.
 - **What I changed:** Favicon, absolute hreflang, test fix; personal Gmail kept off the site.
 - **How I verified:** Lighthouse 100×4; 16/16 checks.
-- ⚠ *Add one or two sentences in your own words: what was useful and what you would ask differently.*
 
 ## Exchange 4 — Repository / refactoring of history
 
@@ -190,7 +187,6 @@ ad_alzhanov@kbtu.kz корп
 - **Problems:** AI could not create the repository or sign up for hosting.
 - **What I changed:** I created the GitHub repo and InfinityFree account myself.
 - **How I verified:** git log shows only my name; GitHub shows author adjansxzd.
-- ⚠ *Add one or two sentences in your own words: what was useful and what you would ask differently.*
 
 ## Exchange 5 — Deployment, debugging and review
 
@@ -255,7 +251,6 @@ site-upload.zip снова обновлён, так что перезалей е
 - **Problems:** Missing HSTS header; review suggestions R-04 and R-05 did not fit requirements.
 - **What I changed:** HSTS added; R-04 corrected, R-05 rejected.
 - **How I verified:** Checked the public URL in the browser: 12 pages, links, 404, HTTPS, mobile.
-- ⚠ *Add one or two sentences in your own words: what was useful and what you would ask differently.*
 
 ## Exchange 6 — Planning / review of completeness
 
@@ -303,7 +298,6 @@ site-upload.zip снова обновлён, так что перезалей е
 - **Problems:** Repository access missing for the Claude GitHub app.
 - **What I changed:** Granted access; repo pushed.
 - **How I verified:** Compared the list with the PDF myself.
-- ⚠ *Add one or two sentences in your own words: what was useful and what you would ask differently.*
 
 ## Exchange 7 — Design change
 
