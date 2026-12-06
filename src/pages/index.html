@@ -1,17 +1,89 @@
-<section class="hero" aria-labelledby="hero-title">
+<section id="top" class="hero" aria-labelledby="hero-title">
   <canvas class="hero-net" aria-hidden="true"></canvas>
+  {{#each home.photo}}<img class="portrait" src="{{.src}}" alt="{{.alt}}" width="320" height="320">{{/each}}
   <p class="eyebrow">{{home.greeting}}</p>
   <h1 id="hero-title">{{person.name}}</h1>
   <p class="role">{{person.role}}</p>
   <p class="lead">{{home.intro}}</p>
   <p class="cta-row">
-    <a class="btn" href="about.html">{{home.ctaAbout}}</a>
-    <a class="btn btn-ghost" href="projects.html">{{home.ctaProjects}}</a>
+    <a class="btn" href="#projects">{{home.ctaProjects}}</a>
+    <a class="btn btn-ghost" href="#contact">{{home.ctaContact}}</a>
   </p>
+  <div class="now">
+    <h2 class="now-title">{{home.nowTitle}}</h2>
+    <ul class="facts">
+      {{#each home.now}}<li>{{.text}}</li>{{/each}}
+    </ul>
+  </div>
 </section>
-<section class="reveal" aria-labelledby="now-title">
-  <h2 id="now-title">{{home.nowTitle}}</h2>
-  <ul class="facts">
-    {{#each home.now}}<li>{{.text}}</li>{{/each}}
+
+<section id="education" class="section reveal" aria-labelledby="edu-title">
+  <h2 id="edu-title"><span class="num" aria-hidden="true">01</span>{{about.eduTitle}}</h2>
+  <ol class="timeline">
+    {{#each about.education}}<li><span class="when">{{.period}}</span><h3>{{.place}}</h3><p>{{.text}}</p></li>{{/each}}
+  </ol>
+</section>
+
+<section id="learning" class="section reveal" aria-labelledby="subj-title">
+  <h2 id="subj-title"><span class="num" aria-hidden="true">02</span>{{about.subjectsTitle}}</h2>
+  <ul class="cards">
+    {{#each about.subjects}}<li class="card"><h3>{{.title}}</h3><p>{{.text}}</p></li>{{/each}}
   </ul>
+  <h3 class="sub">{{about.plannedTitle}}</h3>
+  <ul class="tags">
+    {{#each about.planned}}<li>{{.text}}</li>{{/each}}
+  </ul>
+</section>
+
+<section id="beyond" class="section reveal" aria-labelledby="beyond-title">
+  <h2 id="beyond-title"><span class="num" aria-hidden="true">03</span>{{about.beyondTitle}}</h2>
+  <div class="split">
+    <div>
+      <h3 class="sub">{{about.activitiesTitle}}</h3>
+      <ul class="facts">
+        {{#each about.activities}}<li><strong>{{.title}}</strong> {{.text}}</li>{{/each}}
+      </ul>
+      <h3 class="sub">{{about.achievementsTitle}}</h3>
+      <ul class="facts">
+        {{#each about.achievements}}<li><strong>{{.title}}</strong> {{.text}}</li>{{/each}}
+      </ul>
+    </div>
+    <div>
+      <h3 class="sub">{{about.hobbiesTitle}}</h3>
+      <ul class="tags">
+        {{#each about.hobbies}}<li>{{.text}}</li>{{/each}}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="section reveal" aria-labelledby="proj-title">
+  <h2 id="proj-title"><span class="num" aria-hidden="true">04</span>{{projects.title}}</h2>
+  <p>{{projects.intro}}</p>
+  <ul class="cards">
+    {{#each projects.items}}<li class="card project">
+      <p class="status">{{.status}}</p>
+      <h3>{{.title}}</h3>
+      <p class="meta">{{.stack}}</p>
+      <p>{{.text}}</p>
+      {{#if .url}}<p><a href="{{.url}}" rel="noopener" target="_blank">{{.linkText}}<span class="visually-hidden"> ({{.newTab}})</span></a></p>{{/if}}
+    </li>{{/each}}
+  </ul>
+</section>
+
+<section id="plans" class="section reveal" aria-labelledby="plan-title">
+  <h2 id="plan-title"><span class="num" aria-hidden="true">05</span>{{about.plansTitle}}</h2>
+  <p class="lead">{{about.plans}}</p>
+</section>
+
+<section id="contact" class="section reveal" aria-labelledby="links-title">
+  <h2 id="links-title"><span class="num" aria-hidden="true">06</span>{{contact.linksTitle}}</h2>
+  <p>{{contact.intro}}</p>
+  <ul class="contact-links">
+    {{#each contact.links}}<li><a href="{{.url}}" rel="noopener">{{.label}}</a></li>{{/each}}
+  </ul>
+  <div id="privacy" class="privacy" aria-labelledby="privacy-title" role="region">
+    <h3 id="privacy-title">{{privacy.title}}</h3>
+    {{#each privacy.paragraphs}}<p>{{.text}}</p>{{/each}}
+  </div>
 </section>

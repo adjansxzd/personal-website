@@ -43,5 +43,9 @@ t('AT-15', '.htaccess forces HTTPS and sets 404 page', /RewriteCond %\{HTTPS\} o
 const size = all.map((x) => statSync(x.file).size).reduce((a, b) => Math.max(a, b), 0);
 t('AT-16', 'largest HTML page under 30 KB', size < 30000, `${size} bytes`);
 
+const badAnchors = all.flatMap((x) => [...x.html.matchAll(/href="#([^"]+)"/g)].filter((m) => !x.html.includes(`id="${m[1]}"`)).map((m) => `${x.file}#${m[1]}`));
+t('AT-17', 'every in-page #anchor has a matching id', !badAnchors.length, badAnchors.join());
+t('AT-18', 'theme toggle has both labels in every language', all.every((x) => /data-label-dark="[^"]+" data-label-light="[^"]+"/.test(x.html)));
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

@@ -8,37 +8,30 @@
     "menu": "Menu",
     "mainNav": "Main navigation",
     "language": "Site language",
-    "newTab": "opens in a new tab"
+    "newTab": "opens in a new tab",
+    "themeDark": "Dark theme",
+    "themeLight": "Light theme",
+    "backToTop": "Back to top"
   },
   "nav": {
-    "home": "Home",
-    "about": "About",
+    "home": "About",
+    "education": "Education",
+    "learning": "Learning",
+    "beyond": "Beyond class",
     "projects": "Projects",
+    "plans": "Plans",
     "contact": "Contact",
     "privacy": "Privacy"
   },
   "meta": {
     "index": {
-      "title": "Home",
+      "title": "Portfolio",
       "description": "Adilzhan Alzhanov: third-year KBTU student in Information Systems, learning machine learning on the way to becoming an ML engineer."
-    },
-    "about": {
-      "title": "About",
-      "description": "Education, completed subjects, achievements, hobbies and future plans."
-    },
-    "projects": {
-      "title": "Projects",
-      "description": "Projects and evidence of skills."
-    },
-    "contact": {
-      "title": "Contact",
-      "description": "How to reach me and how this site handles data."
     }
   },
   "home": {
     "greeting": "Hi, I'm",
     "intro": "I am a third-year student at KBTU studying Information Systems. Right now I am taking Introduction to Machine Learning and building my path in ML: Deep Learning and Computer Vision come next. In my free time I read books and play football, basketball and table tennis.",
-    "ctaAbout": "About me",
     "ctaProjects": "My projects",
     "nowTitle": "Now",
     "now": [
@@ -51,10 +44,11 @@
       {
         "text": "Building this website for Software Engineering"
       }
-    ]
+    ],
+    "ctaContact": "Get in touch",
+    "photo": []
   },
   "about": {
-    "title": "About me",
     "eduTitle": "Education",
     "education": [
       {
@@ -130,13 +124,32 @@
       {
         "text": "Computer Vision"
       }
-    ]
+    ],
+    "beyondTitle": "Beyond class"
   },
   "projects": {
-    "title": "Projects",
-    "intro": "Work that shows my skills. Links appear only where they are safe to publish.",
+    "intro": "Projects where I apply machine learning. Links will be added when the projects are safe and useful to publish.",
     "items": [
       {
+        "status": "In progress",
+        "title": "Football match outcome prediction",
+        "stack": "Machine learning",
+        "text": "A model that uses data from past matches to estimate which team will win.",
+        "url": "",
+        "linkText": "Open project",
+        "newTab": "opens in a new tab"
+      },
+      {
+        "status": "In progress",
+        "title": "Formula 1 race winner prediction",
+        "stack": "Machine learning",
+        "text": "A model that uses the results of all past races on one track to predict the most likely next winner.",
+        "url": "",
+        "linkText": "Open project",
+        "newTab": "opens in a new tab"
+      },
+      {
+        "status": "Done",
         "title": "This website",
         "stack": "HTML, CSS, JavaScript, Node.js",
         "text": "A three-language personal website built through a documented vibe-coding process: requirements, design, testing and deployment on InfinityFree.",
@@ -144,10 +157,10 @@
         "linkText": "Open project",
         "newTab": "opens in a new tab"
       }
-    ]
+    ],
+    "title": "Projects"
   },
   "contact": {
-    "title": "Contact",
     "linksTitle": "Get in touch",
     "intro": "The easiest way to reach me is my university email or Telegram.",
     "links": [

@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{title}} · {{person.name}}</title>
+  <title>{{person.name}} · {{title}}</title>
   <meta name="description" content="{{description}}">
+  <meta name="color-scheme" content="light dark">
 %HREFLANG%
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/style.css">
@@ -12,35 +13,43 @@
   <script src="../assets/js/main.js" defer></script>
   <script src="../assets/js/network.js" defer></script>
 </head>
-<body data-page="%PAGE%">
+<body>
   <a class="skip-link" href="#main">{{ui.skip}}</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="index.html">{{person.name}}</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-        <span class="visually-hidden">{{ui.menu}}</span><span aria-hidden="true">☰</span>
-      </button>
-      <nav id="site-nav" class="site-nav" aria-label="{{ui.mainNav}}">
-        <ul>
-          <li><a href="index.html" %NAV_index%>{{nav.home}}</a></li>
-          <li><a href="about.html" %NAV_about%>{{nav.about}}</a></li>
-          <li><a href="projects.html" %NAV_projects%>{{nav.projects}}</a></li>
-          <li><a href="contact.html" %NAV_contact%>{{nav.contact}}</a></li>
-        </ul>
+      <a class="brand" href="#top" aria-label="{{person.name}}"><span class="brand-mark" aria-hidden="true">AA</span><span class="brand-name">{{person.name}}</span></a>
+      <div class="header-tools">
         <ul class="lang-switch" aria-label="{{ui.language}}">
-          <li><a href="../kk/%PAGE%.html" hreflang="kk" lang="kk" data-lang="kk" %LANG_kk%>Қаз</a></li>
-          <li><a href="../ru/%PAGE%.html" hreflang="ru" lang="ru" data-lang="ru" %LANG_ru%>Рус</a></li>
-          <li><a href="../en/%PAGE%.html" hreflang="en" lang="en" data-lang="en" %LANG_en%>Eng</a></li>
+          <li><a href="../kk/index.html" hreflang="kk" lang="kk" data-lang="kk" %LANG_kk%>Қаз</a></li>
+          <li><a href="../ru/index.html" hreflang="ru" lang="ru" data-lang="ru" %LANG_ru%>Рус</a></li>
+          <li><a href="../en/index.html" hreflang="en" lang="en" data-lang="en" %LANG_en%>Eng</a></li>
         </ul>
-      </nav>
+        <button class="theme-toggle" type="button" aria-pressed="false" data-label-dark="{{ui.themeDark}}" data-label-light="{{ui.themeLight}}">
+          <span class="theme-icon" aria-hidden="true"></span><span class="theme-label">{{ui.themeDark}}</span>
+        </button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="visually-hidden">{{ui.menu}}</span><span aria-hidden="true">☰</span>
+        </button>
+      </div>
     </div>
+    <nav id="site-nav" class="site-nav" aria-label="{{ui.mainNav}}">
+      <ul class="wrap">
+        <li><a href="#top">{{nav.home}}</a></li>
+        <li><a href="#education">{{nav.education}}</a></li>
+        <li><a href="#learning">{{nav.learning}}</a></li>
+        <li><a href="#beyond">{{nav.beyond}}</a></li>
+        <li><a href="#projects">{{nav.projects}}</a></li>
+        <li><a href="#plans">{{nav.plans}}</a></li>
+        <li><a href="#contact">{{nav.contact}}</a></li>
+      </ul>
+    </nav>
   </header>
   <main id="main" class="wrap" tabindex="-1">
 <!--CONTENT-->
   </main>
   <footer class="site-footer">
     <div class="wrap">
-      <p>© {{year}} {{person.name}} · <a href="contact.html#privacy">{{nav.privacy}}</a></p>
+      <p>© {{year}} {{person.name}} · <a href="#privacy">{{nav.privacy}}</a> · <a href="#top">{{ui.backToTop}}</a></p>
     </div>
   </footer>
 </body>

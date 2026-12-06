@@ -31,6 +31,7 @@
     var upd = function () { accent = color('--accent'); };
     if (mq.addEventListener) mq.addEventListener('change', upd); else if (mq.addListener) mq.addListener(upd);
   }
+  document.addEventListener('themechange', function () { accent = color('--accent'); });
 
   function step() {
     ctx.clearRect(0, 0, w, h);
