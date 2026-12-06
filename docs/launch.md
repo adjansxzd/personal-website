@@ -16,6 +16,16 @@
 - `mod_headers` support was confirmed: CSP, X-Frame-Options, nosniff and Referrer-Policy headers are returned.
 
 ## Screenshots
+Final version (local build, 6 Dec), Kazakh, light theme, desktop and mobile; dark theme Projects section:
+
+![Final desktop](final-desktop-kk.png)
+
+![Final mobile](final-mobile-kk.png)
+
+![Final dark](final-dark-projects.png)
+
+First version (deployed 4 Dec):
+
 Desktop, Kazakh home page (dark theme), deployed site:
 
 ![Desktop](launch-desktop-kk-dark.jpg)
