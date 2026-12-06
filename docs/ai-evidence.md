@@ -18,6 +18,7 @@ Prompts are my exact messages. Responses are copied in full from the thread. Onl
 | 5 | 2026-12-04 17:48 | Deployment, debugging and review | Release build for my subdomain, upload steps, deployed-site checks, HSTS fix, agentic code review (commits 21ee887, 310f2a0) | Missing HSTS header; review suggestions R-04 and R-05 did not fit requirements | HSTS added; R-04 corrected, R-05 rejected | Checked the public URL in the browser: 12 pages, links, 404, HTTPS, mobile |
 | 6 | 2026-12-04 17:56 | Planning / review of completeness | Full status list of all tasks against the PDF | Repository access missing for the Claude GitHub app | Granted access; repo pushed | Compared the list with the PDF myself |
 | 7 | 2026-12-06 11:43 | Design change | Single page with sticky section nav, light/dark theme, ML projects; later own race-track animation, photo, GitHub link | Similar ML theme to a classmate's site; mobile horizontal scroll; duplicated text in the introduction | Replaced the animation with my own idea; asked to remove the duplicated text | Browser tests (21/21 section links, theme, mobile, no-JS), Lighthouse 99–100 |
+| 8 | 2026-12-06 17:42 | Implementation / fixes | Name localised in ru/kk; F1 animation moved into the F1 project card; new football animation in the football card (commit 6c7a91b) | Name did not change between languages; theme report needed clarification (the theme is kept across languages on purpose; likely the cached old version) | Asked for the changes and checked them | 19/19 checks; screenshots in light and dark theme |
 
 ## My overall evaluation
 
@@ -341,6 +342,40 @@ site-upload.zip снова обновлён, так что перезалей е
 Пока не заливай на хостинг: сначала фото и решение по анимации, потом соберу финальный архив и обновлю отчёт.
 
 *(In the same exchange the assistant asked, on a choice card, whether to keep the neural-network animation or replace it with my own; I chose to replace it.)*
+
+## Exchange 8 — Name and project animations
+
+*2026-12-06 17:42 UTC · Claude Opus 5.5*
+
+### Prompt
+
+```text
+Короче пару моментогв по поводу проекта
+Когда переклбючаешься на казахский то остается прошлая тема
+далее когда меняешь язык не меняется мое Имя фамилия
+Альжанов Адильжан на каз и рус
+далее давай сделаем так, сгенерируем 2 анимации на моих 2 проекта
+не на главном экране, а вот про проекты, вот оставь вот эту с ф1 и такую же но с футбольчиком надо простенькую
+потом пару вариантов предложишь что можно на главный экран, всё примерно
+```
+
+### Response
+
+Готово, обе правки уже в репо (коммит 6c7a91b).
+
+1. **Имя** теперь на русском и казахском: «Адильжан Альжанов», на английском осталось Adilzhan Alzhanov.
+2. **Анимации** переехали в карточки проектов. F1 (трасса с машинами) стоит в карточке F1, а в карточке футбольного проекта теперь простая анимация: поле, игроки и пас, который заканчивается голом. Главный экран пока без анимации. Анимации идут только когда карточка видна на экране, следуют теме и останавливаются, если в системе включено «уменьшить движение».
+
+Про тему на казахском: тема специально запоминается при смене языка. Если у тебя после переключения показывалась старая тема или старый дизайн, скорее всего это кэш браузера. После новой заливки сделай Ctrl+Shift+R.
+
+*(The assistant then offered four options for the home screen on a choice card: keep it clean, a typing role line, a soft gradient, or a telemetry-style board.)*
+
+### My evaluation
+
+- **Used:** Name localised in ru/kk; F1 animation in the F1 card; new football animation (commit 6c7a91b).
+- **Problems:** The name did not change with the language; the theme report is most likely the browser cache (the theme is kept across languages on purpose).
+- **What I changed:** Asked for the changes and checked the result.
+- **How I verified:** 19/19 automated checks; screenshots of the project cards in light and dark theme.
 
 ## Additional exchange — agentic code review
 
